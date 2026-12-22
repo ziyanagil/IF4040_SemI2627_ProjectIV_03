@@ -1,0 +1,3935 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{CMU Serif}
+\setsansfont{CMU Sans Serif}
+\setmonofont[Scale=0.88]{CMU Typewriter Text}
+
+\usepackage[indonesian]{babel}
+\usepackage[margin=2.2cm, top=2.2cm, bottom=2.3cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage[skip=6pt plus 1pt, indent=0pt]{parskip}
+
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{hhline}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.multipart}
+
+\sloppy
+\emergencystretch=4em
+\pretolerance=1500
+\tolerance=4500
+\hyphenpenalty=10000
+\exhyphenpenalty=1000
+\doublehyphendemerits=10000
+\finalhyphendemerits=10000
+
+\definecolor{navy}{RGB}{31, 68, 115}
+\definecolor{tblhead}{RGB}{214, 224, 238}
+\definecolor{tblalt}{RGB}{245, 248, 252}
+\definecolor{tblborder}{RGB}{170, 185, 204}
+\definecolor{codebg}{RGB}{244, 246, 249}
+\definecolor{codekw}{RGB}{20, 75, 145}
+\definecolor{codestr}{RGB}{150, 45, 45}
+\definecolor{codecmt}{RGB}{95, 110, 125}
+\definecolor{allenblue}{RGB}{44, 98, 158}
+\definecolor{allengrey}{RGB}{176, 184, 194}
+\definecolor{icuorange}{RGB}{217, 138, 43}
+\definecolor{diffgreen}{RGB}{52, 136, 92}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navy,
+    urlcolor=navy,
+    citecolor=navy
+}
+
+\lstdefinelanguage{PLSQL}{
+    morekeywords={CREATE, OR, REPLACE, FUNCTION, RETURNS, TABLE, LANGUAGE, SQL, PLPGSQL, AS,
+        DECLARE, BEGIN, END, IF, THEN, ELSE, ELSIF, RETURN, QUERY, NEXT, SELECT, FROM, WHERE, AND,
+        OR, NOT, NULL, TRUE, FALSE, INSERT, INTO, VALUES, UPDATE, SET, DELETE, WITH, JOIN, LEFT,
+        LATERAL, ON, GROUP, BY, ORDER, HAVING, UNION, ALL, EXCEPT, CASE, WHEN, RAISE, EXCEPTION,
+        TYPE, EXTENSION, IF, EXISTS, SCHEMA, CONSTRAINT, CHECK, EXCLUDE, USING, GIST, GENERATED,
+        ALWAYS, STORED, PRIMARY, KEY, REFERENCES, DEFAULT, COALESCE, COUNT, MIN, MAX, SUM, UNNEST,
+        RANGE_AGG, TSRANGE, TSMULTIRANGE, TIMESTAMP, INTEGER, BIGINT, SMALLINT, VARCHAR, CHAR,
+        DATE, BIGSERIAL, BOOLEAN, TEXT, OVER, PARTITION, ROWS, BETWEEN, UNBOUNDED, PRECEDING, LOOP,
+        FOR, IN, GREATEST, LEAST, ILIKE, LIMIT, DESC, ROLLBACK, IMMUTABLE, STRICT, STABLE, SETOF,
+        DROP, CASCADE, SET, TO, INDEX, ROW, SEQUENCE, START, INCREMENT, RETURNING, CONTINUE,
+        RECORD, TRIM, DISTINCT, STRING_AGG, TRUNCATE, RESTART, IDENTITY, IS, COPY, FORMAT, HEADER},
+    sensitive=false,
+    morecomment=[l]{--},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]'
+}
+
+\lstset{
+    language=PLSQL,
+    basicstyle=\ttfamily\footnotesize\setstretch{1.05},
+    backgroundcolor=\color{codebg},
+    frame=leftline,
+    framerule=2.5pt,
+    rulecolor=\color{navy},
+    framesep=6pt,
+    xleftmargin=6pt,
+    keywordstyle=\color{codekw}\bfseries,
+    stringstyle=\color{codestr},
+    commentstyle=\color{codecmt}\itshape,
+    breaklines=true,
+    showstringspaces=false,
+    columns=flexible,
+    aboveskip=6pt,
+    belowskip=6pt
+}
+
+\renewcommand{\thesection}{\arabic{section}.}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{black}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+\renewcommand{\thetable}{\arabic{section}.\arabic{table}}
+\renewcommand{\thefigure}{\arabic{section}.\arabic{figure}}
+
+\addto\captionsindonesian{%
+    \renewcommand{\figurename}{Gambar}%
+    \renewcommand{\tablename}{Tabel}%
+}
+
+\captionsetup[table]{
+    font={small,bf},
+    labelfont={bf},
+    labelsep=space,
+    justification=raggedright,
+    singlelinecheck=false,
+    skip=4pt
+}
+\captionsetup[figure]{
+    font={small,it},
+    labelfont={it},
+    labelsep=space,
+    justification=centering,
+    singlelinecheck=false,
+    skip=6pt
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lfoot{%
+    \footnotesize\color{black!75} IF4040 Pemodelan Data Lanjut $|$ Project IV Basis Data Temporal
+    $|$ Kelompok 3}
+\rfoot{\footnotesize\color{black!75} \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \lfoot{%
+        \footnotesize\color{black!75} IF4040 Pemodelan Data Lanjut $|$ Project IV Basis Data
+        Temporal $|$ Kelompok 3}
+    \rfoot{\footnotesize\color{black!75} \thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\arrayrulecolor{tblborder}
+\renewcommand{\arraystretch}{1.22}
+
+\newcommand{\thcell}[1]{\textbf{\color{black}#1}}
+
+\begin{document}
+
+\begin{titlepage}
+    \setlength{\parskip}{0pt}
+    \raggedright
+    \vspace*{0.6cm}
+    {\normalsize
+    PROGRAM STUDI TEKNIK INFORMATIKA\\[0.45em]
+    SEKOLAH TEKNIK ELEKTRO DAN INFORMATIKA\\[0.45em]
+    INSTITUT TEKNOLOGI BANDUNG\par}
+
+    \vspace{1.6cm}
+    {\LARGE\bfseries Project-4:\par}
+    \vspace{0.35em}
+    {\Large\bfseries Basis Data Temporal\par}
+    \vspace{0.9cm}
+    {\Large\bfseries
+    Operasi Data Temporal 1 Dimensi Menggunakan\\[0.35em]
+    Representasi Fisik \textit{Tuple-Timestamped}\\[0.35em]
+    Studi Kasus: Rekam Medis Klinis MIMIC-IV Demo\par}
+
+    \vspace{2.4cm}
+    {\normalsize\bfseries Disusun Oleh:\par}
+    \vspace{0.35em}
+    {\normalsize\bfseries
+    \renewcommand{\arraystretch}{1.35}%
+    \begin{tabular}{@{}p{5.5cm}l@{}}
+        Muh. Rusmin Nurwadin & 13523068 \\
+        Sabilul Huda & 13523072 \\
+        Ziyan Agil Nur Ramadhan & 13622076 \\
+        Rafli Dwi Nugraha & 18223038 \\
+    \end{tabular}\par}
+
+    \vfill
+    {\raggedleft\normalsize\bfseries
+    IF4040 - Pemodelan Data Lanjut\\[0.4em]
+    2026\par}
+    \vspace*{0.4cm}
+\end{titlepage}
+
+\pagenumbering{roman}
+\begin{center}
+    {\Large\bfseries\color{navy} DAFTAR ISI}
+\end{center}
+\vspace{0.3cm}
+\makeatletter
+\@starttoc{toc}
+\makeatother
+\newpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Deskripsi Fitur Penanganan Data Temporal pada DBMS PostgreSQL}
+
+Studi kasus ini diimplementasikan menggunakan DBMS relasional
+\textbf{PostgreSQL 17}. Berbeda dengan pendekatan \textit{snapshot database}
+yang menggantikan nilai lama saat terjadi pembaruan, PostgreSQL tidak
+menyediakan mekanisme bawaan untuk mengelola \textit{valid time}.
+Namun, tipe data, operator, indeks, dan konstruksi kendala
+(\textit{constraint}) yang tersedia dapat dimanfaatkan untuk
+merepresentasikan \textbf{valid time} secara fisik melalui skema
+\textit{tuple-timestamped} dalam Bentuk Normal Pertama (1NF).
+
+\subsection{Fitur PostgreSQL yang Dieksplorasi dan Dimanfaatkan}
+
+\begin{table}[H]
+\caption{Fitur Temporal PostgreSQL dan Pemanfaatannya pada Sistem}
+\footnotesize
+\begin{tabularx}{\textwidth}{
+    |>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{5.8cm}|X|}
+\hline
+\rowcolor{tblhead}
+\thcell{Fitur} & \thcell{Deskripsi} & \thcell{Pemanfaatan pada sistem} \\
+\hline
+\texttt{TIMESTAMP} dan \texttt{DATE}
+  & Tipe waktu bawaan; satu nilai merepresentasikan satu \textit{chronon}. Resolusi hingga
+    mikrodetik, sedangkan data MIMIC-IV tercatat hingga detik.
+  & Kolom atomik \texttt{vs} (awal validitas, $V_s$) dan \texttt{ve} (akhir validitas, $V_e$) sesuai
+    skema fisik 1NF. \\
+\hline
+\rowcolor{tblalt}
+\texttt{TSRANGE}
+  & Tipe rentang bawaan untuk \texttt{TIMESTAMP} dengan batas inklusif/eksklusif. Fungsi
+    \texttt{lower()}, \texttt{upper()}, \texttt{isempty()}; operator \texttt{\&\&} (overlap),
+    \texttt{@>} (memuat titik/sub-interval), \texttt{<@}, \texttt{-|-} (bertetangga), \texttt{*}
+    (irisan), \texttt{-} (selisih).
+  & Kolom \texttt{valid\_period} dengan batas setengah-terbuka \texttt{[vs, ve)}. Operator
+    \texttt{*} digunakan pada temporal join, \texttt{@>} pada timeslice, \texttt{\&\&} pada deteksi
+    overlap. \\
+\hline
+\texttt{TSMULTIRANGE} dan \texttt{range\_agg()}
+  & Diperkenalkan sejak PostgreSQL 14. Multirange adalah gabungan terurut dari interval-interval
+    yang saling lepas (\textit{temporal element}). \texttt{range\_agg()} menggabungkan interval yang
+    saling bertumpuk maupun bertetangga; operator \texttt{-} pada multirange dapat membelah satu
+    interval menjadi beberapa fragmen.
+  & Implementasi \textbf{coalesce}, \textbf{temporal union}, dan \textbf{temporal set difference}.
+    \\
+\hline
+\rowcolor{tblalt}
+Window function
+  & \texttt{MAX() OVER}, \texttt{SUM() OVER} dengan \texttt{PARTITION BY} dan \texttt{ORDER BY}.
+  & Algoritma coalesce klasik \textit{gap-and-island} berbasis SQL murni, digunakan sebagai
+    pembanding hasil \texttt{range\_agg()}. \\
+\hline
+Generated column (\texttt{GENERATED ALWAYS AS ... STORED})
+  & Kolom turunan yang nilainya dihitung dan disimpan otomatis.
+  & \texttt{valid\_period} selalu sinkron dengan \texttt{vs} dan \texttt{ve}; aplikasi cukup menulis
+    kolom atomik. \\
+\hline
+\rowcolor{tblalt}
+Indeks \texttt{GiST} dan ekstensi \texttt{btree\_gist}
+  & GiST mengindeks rentang untuk pencarian overlap/containment; \texttt{btree\_gist} memungkinkan
+    kolom skalar (misalnya \texttt{subject\_id}) digabung dengan kolom rentang dalam satu indeks
+    GiST.
+  & Indeks pada \texttt{valid\_period} di seluruh tabel valid-time, serta prasyarat
+    \textit{exclusion constraint}. \\
+\hline
+Exclusion constraint (\texttt{EXCLUDE USING gist})
+  & Generalisasi \texttt{UNIQUE} dengan operator selain \texttt{=}.
+  & \texttt{(subject\_id WITH =, valid\_period WITH \&\&)}: satu pasien tidak boleh memiliki dua
+    admisi, dua penempatan bangsal, atau dua masa ICU yang saling tumpang-tindih. \\
+\hline
+\rowcolor{tblalt}
+Tipe komposit dan PL/pgSQL
+  & \texttt{CREATE TYPE ... AS (...)} serta fungsi SQL/PL/pgSQL dengan \texttt{RETURNS TABLE}.
+  & Tipe \texttt{vt\_period}, 13 predikat Allen, DML valid-time, coalesce, dan aljabar relasional
+    temporal. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Representasi Fisik Tuple-Timestamped}
+Representasi fisik yang digunakan adalah skema \textit{tuple-timestamped} satu dimensi (valid time)
+dalam 1NF. Setiap tuple menyimpan satu fakta beserta interval validitasnya:
+
+\begin{center}
+    \textbf{R = (A\textsubscript{1}, \dots, A\textsubscript{n}, Vs, Ve)}, dengan semantik interval
+    setengah-terbuka \textbf{[Vs, Ve)} dan $V_s < V_e$.
+\end{center}
+
+Skema ini dipilih dengan mempertimbangkan hal-hal berikut.
+\begin{enumerate}
+    \item Fakta klinis, seperti masa rawat, perpindahan bangsal, perawatan ICU,
+    dan periode resep, secara alami berbentuk interval.
+
+    \item Skema tetap memenuhi 1NF sehingga seluruh operasi dapat ditulis
+    dalam SQL.
+
+    \item Kolom turunan \texttt{valid\_period} memungkinkan penggunaan
+    operator interval bawaan PostgreSQL tanpa mengorbankan 1NF.
+\end{enumerate}
+
+Konsekuensinya, tuple yang \textit{value-equivalent} (memiliki nilai atribut
+non-temporal yang sama) dengan interval bertumpang tindih atau berurutan
+tanpa jeda perlu digabung melalui operasi \textbf{coalesce}. Batas
+setengah-terbuka memastikan interval \texttt{[t1, t2)} dan
+\texttt{[t2, t3)} tidak saling overlap, tetapi tetap berkesinambungan
+pada titik transisi \texttt{t2}.
+
+\subsection{Catatan: Operator Bawaan \texttt{<<} dan Predikat Allen}
+Pada PostgreSQL, untuk dua interval setengah-terbuka \texttt{A = [t1, t2)} dan
+\texttt{B = [t2, t3)}, operator bawaan \texttt{A << B} bernilai \texttt{TRUE} meskipun \texttt{A}
+langsung bertemu dengan \texttt{B} di titik \texttt{t2} (relasi \textit{meets}). Oleh karena itu,
+ketiga belas predikat Allen pada implementasi ini tidak menggunakan operator bawaan, melainkan
+dihitung secara eksplisit dari batas \texttt{lower()} dan \texttt{upper()}. Dengan cara ini, relasi
+\textit{before} dan \textit{meets} terbedakan secara jelas dan seluruh 13 relasi bersifat saling
+lepas (\textit{mutually exclusive}) serta lengkap (\textit{collectively exhaustive}).
+
+\newpage
+
+\section{Deskripsi Studi Kasus, Sumber Data, Skema, dan Fungsi}
+
+\subsection{Deskripsi Studi Kasus dan Sumber Data}
+Studi kasus yang dipilih adalah \textbf{Sistem Riwayat Perawatan Klinis dan Terapi Obat Pasien Rumah
+Sakit} berbasis rekam medis elektronik (\textit{Electronic Health Records}). Dalam dunia medis,
+fakta klinis seperti masa rawat inap, perpindahan antar unit perawatan (bangsal), masa rawat
+intensif (ICU), dan periode pemberian resep obat sangat bergantung pada \textit{valid time}, yaitu
+waktu kejadian medis tersebut benar-benar berlangsung di dunia nyata.
+
+Sumber data adalah dataset publik \textbf{MIMIC-IV Clinical Database Demo v2.2} dari Beth Israel
+Deaconess Medical Center:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item Tautan dataset: \url{https://physionet.org/content/mimiciv/2.2/}
+    \item DOI: \url{https://doi.org/10.13026/07hj-2a80}
+    \item Cakupan: subset terbuka berisi 100 pasien beserta riwayat admisi, transfer unit perawatan,
+      perawatan ICU, dan peresepan obat.
+    \item Lisensi: Open Database License (ODbL), sebagaimana tercantum pada berkas
+      \texttt{LICENSE.txt} dalam paket dataset.
+\end{itemize}
+
+Sebagai catatan, MIMIC-IV melakukan pergeseran tanggal (\textit{date shifting}) secara acak per
+pasien sebagai bagian dari de-identifikasi. Karena itu, tahun pada data (misalnya 2134 hingga 2180)
+bukan tahun kalender sebenarnya, tetapi selisih waktu antar kejadian pada pasien yang sama tetap
+terjaga sehingga valid time tetap bermakna.
+
+Pada tahap pra-pemrosesan (\texttt{scripts/prepare\_data.py}), berkas mentah \texttt{.csv.gz} pada
+\texttt{data/raw/mimic-iv-clinical-database-demo-2.2/} dibaca, disaring, dan dikeluarkan sebagai
+lima berkas CSV bersih pada \texttt{data/extracted/}. Penyaringan dilakukan agar setiap tuple
+memenuhi syarat \texttt{vs < ve}. Tabel 2.1 menyajikan pemetaan dari tabel sumber MIMIC-IV ke
+relasi temporal yang dirancang.
+
+\begin{table}[H]
+\caption{Pemetaan Tabel Sumber MIMIC-IV ke Relasi Temporal}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|l|>{\raggedright\arraybackslash}p{2.9cm}|r|X|}
+\hline
+\rowcolor{tblhead}
+\thcell{Relasi hasil}
+  & \thcell{Tabel sumber}
+  & \thcell{Interval valid time [vs, ve)}
+  & \thcell{Jumlah tuple}
+  & \thcell{Syarat penyaringan} \\
+\hline
+\texttt{patients} & \texttt{hosp/patients} & tidak ada (snapshot) & 100 & semua baris \\
+\hline
+\rowcolor{tblalt}
+\texttt{admissions\_vt}
+  & \texttt{hosp/admissions}
+  & \texttt{admittime} hingga \texttt{dischtime}
+  & 275
+  & kedua waktu terisi, \texttt{admittime < dischtime} \\
+\hline
+\texttt{careunit\_stays\_vt}
+  & \texttt{hosp/transfers}
+  & \texttt{intime} hingga \texttt{outtime}
+  & 915
+  & \texttt{outtime} dan \texttt{careunit} terisi (membuang penanda kejadian sesaat),
+    \texttt{intime < outtime} \\
+\hline
+\rowcolor{tblalt}
+\texttt{icu\_stays\_vt}
+  & \texttt{icu/icustays}
+  & \texttt{intime} hingga \texttt{outtime}
+  & 140
+  & \texttt{intime < outtime} \\
+\hline
+\texttt{prescriptions\_vt}
+  & \texttt{hosp/prescriptions}
+  & \texttt{starttime} hingga \texttt{stoptime}
+  & 16.861
+  & kedua waktu terisi, \texttt{starttime < stoptime} (membuang resep berinterval nol/negatif) \\
+\hline
+\end{tabularx}
+\end{table}
+
+Studi kasus ini dirancang untuk menjawab pertanyaan-pertanyaan temporal berikut ini.
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item Pada unit perawatan mana pasien berada dan obat apa yang sedang aktif pada suatu instan
+      waktu? (\textbf{timeslice})
+    \item Berapa lama pasien berada di satu unit secara kontinu, padahal tercatat dalam beberapa
+      baris transfer? (\textbf{coalesce} dan \textbf{projection})
+    \item Bagian mana dari masa rawat inap yang bukan masa ICU? (\textbf{set difference})
+    \item Obat apa saja yang aktif selama pasien berada di unit tertentu, dan pada interval persis
+      yang mana? (\textbf{join})
+    \item Bagaimana urutan relasi antar interval, misalnya antar-resep atau antar-transfer?
+      (\textbf{13 predikat Allen})
+    \item Bagaimana mengoreksi riwayat: mengganti unit perawatan hanya pada sub-interval tertentu
+      atau menghapus sub-interval? (\textbf{sequenced insert, update, delete})
+\end{itemize}
+
+\subsection{Skema Basis Data Temporal dan Tipe Data Buatan}
+Seluruh objek dibuat pada skema \texttt{clinical\_vt}. Skema terdiri atas lima relasi: satu relasi
+\textit{snapshot} (\texttt{patients}) dan empat relasi \textit{valid-time} (\texttt{admissions\_vt},
+\texttt{careunit\_stays\_vt}, \texttt{icu\_stays\_vt}, \texttt{prescriptions\_vt}). Relasi-relasi
+valid-time mengikuti skema \textit{tuple-timestamped} dengan kolom atomik \texttt{vs}, \texttt{ve}
+dan kolom turunan \texttt{valid\_period TSRANGE}.
+
+\begin{figure}[H]
+\centering
+\newcommand{\relbox}[6]{%
+    \pgfmathsetmacro{\rbK}{0.82}%
+    \pgfmathsetmacro{\rbH}{0.56}%
+    \pgfmathsetmacro{\rbP}{0.12}%
+    \pgfmathsetmacro{\rbR}{0.39}%
+    \pgfmathsetmacro{\rbYh}{#2 - \rbH}%
+    \pgfmathsetmacro{\rbXr}{#1 + #3}%
+    \pgfmathsetmacro{\rbXdiv}{#1 + \rbK}%
+    \node[font=\footnotesize\bfseries, anchor=center,
+        text height=1.5ex, text depth=0.35ex]
+        at ({#1 + #3/2}, {#2 - \rbH/2}) {#4};
+    \xdef\rbNk{0}%
+    \foreach \klbl/\kname [count=\ki] in {#5} {%
+        \pgfmathsetmacro{\rbY}{\rbYh - \rbP - (\ki - 0.5)*\rbR}%
+        \node[font=\scriptsize, anchor=center,
+            text height=1.45ex, text depth=0.35ex]
+            at ({#1 + \rbK/2}, \rbY) {\klbl};
+        \node[font=\scriptsize, anchor=west, inner sep=0pt,
+            text height=1.45ex, text depth=0.35ex]
+            at ({\rbXdiv + 0.14}, \rbY) {\kname};
+        \xdef\rbNk{\ki}%
+    }%
+    \pgfmathsetmacro{\rbYdiv}{\rbYh - 2*\rbP - \rbNk*\rbR}%
+    \xdef\rbNa{0}%
+    \foreach \aname [count=\ai] in {#6} {%
+        \pgfmathsetmacro{\rbY}{\rbYdiv - \rbP - (\ai - 0.5)*\rbR}%
+        \node[font=\scriptsize, anchor=west, inner sep=0pt,
+            text height=1.45ex, text depth=0.35ex]
+            at ({\rbXdiv + 0.14}, \rbY) {\aname};
+        \xdef\rbNa{\ai}%
+    }%
+    \pgfmathsetmacro{\rbYbot}{\rbYdiv - 2*\rbP - \rbNa*\rbR}%
+    \draw[line width=0.75pt, black] (#1, #2) rectangle (\rbXr, \rbYbot);
+    \draw[line width=0.75pt, black] (#1, \rbYh) -- (\rbXr, \rbYh);
+    \draw[line width=0.75pt, black] (#1, \rbYdiv) -- (\rbXr, \rbYdiv);
+    \draw[line width=0.75pt, black] (\rbXdiv, \rbYh) -- (\rbXdiv, \rbYbot);
+}
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    fkarrow/.style={
+        -{Stealth[length=2.4mm, width=2.0mm, inset=0.7mm]},
+        draw=black, line width=0.75pt, line join=miter
+    },
+    fkline/.style={
+        draw=black, line width=0.75pt, line join=miter
+    }
+]
+    % Kolom 1: patients dan admissions_vt
+    \relbox{0.60}{0.00}{4.48}{patients}{
+        PK/subject\_id
+    }{
+        gender, anchor\_age, anchor\_year, anchor\_year\_group, dod
+    }
+
+    \relbox{0.60}{-4.20}{4.48}{admissions\_vt}{
+        PK/hadm\_id,
+        FK1/\textit{subject\_id}
+    }{
+        admission\_type, admission\_location, discharge\_location,
+        insurance, hospital\_expire\_flag, vs, ve,
+        valid\_period (TSRANGE)
+    }
+
+    % Kolom 2: careunit_stays_vt dan icu_stays_vt
+    \relbox{6.13}{0.00}{4.48}{careunit\_stays\_vt}{
+        PK/transfer\_id,
+        FK1/\textit{subject\_id},
+        FK2/\textit{hadm\_id}
+    }{
+        eventtype, careunit, vs, ve, valid\_period (TSRANGE)
+    }
+
+    \relbox{6.13}{-4.98}{4.48}{icu\_stays\_vt}{
+        PK/stay\_id,
+        FK1/\textit{subject\_id},
+        FK2/\textit{hadm\_id}
+    }{
+        first\_careunit, last\_careunit, vs, ve,
+        valid\_period (TSRANGE)
+    }
+
+    % Kolom 3: prescriptions_vt
+    \relbox{11.66}{-1.71}{4.48}{prescriptions\_vt}{
+        PK/rx\_id,
+        FK1/\textit{subject\_id},
+        FK2/\textit{hadm\_id}
+    }{
+        pharmacy\_id, drug, drug\_type, dose\_val\_rx,
+        dose\_unit\_rx, route, vs, ve, valid\_period (TSRANGE)
+    }
+
+    % Relasi FK -> PK ke patients.subject_id
+    \draw[fkarrow] (0.60, -5.465) -- (0.20, -5.465)
+        -- (0.20, -0.875) -- (0.60, -0.875);
+    \draw[fkarrow] (6.13, -1.265) -- (5.90, -1.265)
+        -- (5.90, -0.875) -- (5.08, -0.875);
+    \draw[fkline] (10.61, -6.245) -- (10.98, -6.245)
+        -- (10.98, 0.36) -- (5.68, 0.36) -- (5.68, -0.875);
+    \draw[fkline] (11.66, -2.975) -- (11.28, -2.975)
+        -- (11.28, 0.62) -- (5.46, 0.62) -- (5.46, -0.875);
+
+    % Relasi FK -> PK ke admissions_vt.hadm_id
+    \draw[fkarrow] (6.13, -1.655) -- (5.90, -1.655)
+        -- (5.90, -5.075) -- (5.08, -5.075);
+    \draw[fkline] (6.13, -6.635) -- (5.90, -6.635)
+        -- (5.90, -5.075);
+    \draw[fkline] (11.66, -3.365) -- (11.28, -3.365)
+        -- (11.28, -9.52) -- (5.60, -9.52) -- (5.60, -5.075);
+\end{tikzpicture}
+\caption{Skema Relasional Basis Data Temporal (\texttt{clinical\_vt})}
+\end{figure}
+
+\begin{table}[H]
+\caption{Ringkasan Relasi, Makna Interval, dan Kendala Temporal}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|l|>{\raggedright\arraybackslash}p{3.1cm}|r|X|}
+\hline
+\rowcolor{tblhead}
+\thcell{Relasi} & \thcell{Jenis} & \thcell{Makna interval} & \thcell{Tuple} & \thcell{Kendala} \\
+\hline
+\texttt{patients}
+  & snapshot
+  & tidak ada
+  & 100
+  & PK \texttt{subject\_id}; \texttt{gender} $\in \{\text{M}, \text{F}\}$; \texttt{anchor\_age}
+    $\ge 0$ \\
+\hline
+\rowcolor{tblalt}
+\texttt{admissions\_vt}
+  & valid-time
+  & masa rawat inap rumah sakit
+  & 275
+  & \texttt{CHECK (vs < ve)}; \texttt{EXCLUDE (subject\_id WITH =, valid\_period WITH \&\&)} \\
+\hline
+\texttt{careunit\_stays\_vt}
+  & valid-time
+  & masa berada di satu unit/bangsal
+  & 915
+  & \texttt{CHECK (vs < ve)}; \texttt{EXCLUDE (subject\_id WITH =, valid\_period WITH \&\&)};
+    \texttt{hadm\_id} boleh NULL \\
+\hline
+\rowcolor{tblalt}
+\texttt{icu\_stays\_vt}
+  & valid-time
+  & masa perawatan intensif
+  & 140
+  & \texttt{CHECK (vs < ve)}; \texttt{EXCLUDE (subject\_id WITH =, valid\_period WITH \&\&)} \\
+\hline
+\texttt{prescriptions\_vt}
+  & valid-time
+  & periode resep obat berlaku
+  & 16.861
+  & \texttt{CHECK (vs < ve)}; tanpa exclusion constraint karena beberapa obat boleh aktif bersamaan
+    (\textit{concurrent medications}) \\
+\hline
+\end{tabularx}
+\end{table}
+
+Semua relasi valid-time dilengkapi indeks GiST pada \texttt{valid\_period} serta indeks B-tree pada
+kunci pencarian utama (mis. \texttt{subject\_id}, \texttt{(subject\_id, careunit)},
+\texttt{(subject\_id, drug)}, \texttt{hadm\_id}). Relasi anak memiliki \textit{foreign key} ke
+\texttt{patients(subject\_id)}, dan ke \texttt{admissions\_vt(hadm\_id)} untuk
+\texttt{careunit\_stays\_vt}, \texttt{icu\_stays\_vt}, dan \texttt{prescriptions\_vt}. Perancangan
+skema ini tidak menerapkan \textit{containment constraint} (interval anak harus berada dalam
+interval admisi) karena pada data nyata kunjungan \textit{Emergency Department} dapat dimulai
+sebelum waktu admisi tercatat.
+
+\subsubsection*{Tipe data buatan: \texttt{vt\_period}}
+Tipe komposit \texttt{vt\_period (vs, ve)} merepresentasikan interval valid-time secara eksplisit,
+disertai tiga fungsi konversi: \texttt{make\_vt\_period(vs, ve)} (mengembalikan \texttt{NULL} jika
+\texttt{vs >= ve}), \texttt{vt\_to\_tsrange(vt\_period)}, dan \texttt{tsrange\_to\_vt(tsrange)}.
+
+\subsubsection*{DDL Lengkap Skema \texttt{clinical\_vt}}
+\begin{lstlisting}
+-- Ekstensi btree_gist untuk exclusion constraint gabungan skalar + rentang
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+-- Membuat ulang skema utama basis data temporal
+DROP SCHEMA IF EXISTS clinical_vt CASCADE;
+CREATE SCHEMA clinical_vt;
+SET search_path TO clinical_vt, public;
+
+-- Tipe komposit untuk interval valid-time [vs, ve) secara eksplisit
+CREATE TYPE vt_period AS (vs TIMESTAMP, ve TIMESTAMP);
+-- Pembentuk vt_period; mengembalikan NULL jika interval tidak valid (vs >= ve)
+CREATE OR REPLACE FUNCTION make_vt_period(p_vs TIMESTAMP, p_ve TIMESTAMP)
+RETURNS vt_period LANGUAGE sql IMMUTABLE STRICT AS $$
+    SELECT CASE
+        WHEN p_vs < p_ve THEN ROW(p_vs, p_ve)::clinical_vt.vt_period
+        ELSE NULL::clinical_vt.vt_period
+    END;
+$$;
+-- Konversi tipe buatan vt_period ke tipe rentang bawaan TSRANGE [vs, ve)
+CREATE OR REPLACE FUNCTION vt_to_tsrange(p vt_period)
+RETURNS TSRANGE LANGUAGE sql IMMUTABLE STRICT AS $$
+    SELECT tsrange(p.vs, p.ve, '[)');
+$$;
+-- Konversi balik TSRANGE ke tipe komposit vt_period
+CREATE OR REPLACE FUNCTION tsrange_to_vt(r TSRANGE)
+RETURNS vt_period LANGUAGE sql IMMUTABLE STRICT AS $$
+    SELECT ROW(lower(r), upper(r))::clinical_vt.vt_period;
+$$;
+\end{lstlisting}
+
+\begin{lstlisting}
+-- 1. Relasi snapshot (non-temporal): data demografi pasien
+CREATE TABLE patients (
+    subject_id        INTEGER PRIMARY KEY,
+    gender            CHAR(1) NOT NULL CHECK (gender IN ('M', 'F')),
+    anchor_age        INTEGER NOT NULL CHECK (anchor_age >= 0),
+    anchor_year       INTEGER NOT NULL,
+    anchor_year_group VARCHAR(20) NOT NULL,
+    dod               DATE NULL  -- Tanggal meninggal (NULL jika tidak tercatat)
+);
+
+-- 2. Relasi valid-time: riwayat rawat inap rumah sakit
+CREATE TABLE admissions_vt (
+    hadm_id              INTEGER PRIMARY KEY,
+    subject_id           INTEGER NOT NULL REFERENCES patients(subject_id),
+    admission_type       VARCHAR(40) NOT NULL,
+    admission_location   VARCHAR(60),
+    discharge_location   VARCHAR(60),
+    insurance            VARCHAR(30),
+    hospital_expire_flag SMALLINT NOT NULL DEFAULT 0,
+    vs                   TIMESTAMP NOT NULL,  -- Awal validitas (admittime)
+    ve                   TIMESTAMP NOT NULL,  -- Akhir validitas (dischtime)
+    valid_period         TSRANGE GENERATED ALWAYS AS (tsrange(vs, ve, '[)')) STORED,
+    CONSTRAINT chk_admissions_vt_valid CHECK (vs < ve),
+    -- Mencegah satu pasien memiliki dua admisi yang tumpang-tindih
+    CONSTRAINT excl_admissions_no_overlap EXCLUDE USING gist (
+        subject_id WITH =,
+        valid_period WITH &&
+    )
+);
+-- Indeks GiST pada interval waktu dan B-tree pada kunci pasien
+CREATE INDEX idx_admissions_vt_period ON admissions_vt USING gist (valid_period);
+CREATE INDEX idx_admissions_vt_subject ON admissions_vt (subject_id);
+
+-- 3. Relasi valid-time: riwayat perpindahan unit perawatan / bangsal
+CREATE TABLE careunit_stays_vt (
+    transfer_id  INTEGER PRIMARY KEY,
+    subject_id   INTEGER NOT NULL REFERENCES patients(subject_id),
+    hadm_id      INTEGER NULL REFERENCES admissions_vt(hadm_id),
+    eventtype    VARCHAR(20) NOT NULL,
+    careunit     VARCHAR(100) NOT NULL,
+    vs           TIMESTAMP NOT NULL,  -- Waktu masuk unit (intime)
+    ve           TIMESTAMP NOT NULL,  -- Waktu keluar unit (outtime)
+    valid_period TSRANGE GENERATED ALWAYS AS (tsrange(vs, ve, '[)')) STORED,
+    CONSTRAINT chk_careunit_vt_valid CHECK (vs < ve),
+    -- Satu pasien tidak boleh berada di dua unit berbeda pada saat bersamaan
+    CONSTRAINT excl_careunit_no_overlap EXCLUDE USING gist (
+        subject_id WITH =,
+        valid_period WITH &&
+    )
+);
+-- Indeks GiST pada valid_period dan B-tree komposit (subject_id, careunit)
+CREATE INDEX idx_careunit_vt_period ON careunit_stays_vt USING gist (valid_period);
+CREATE INDEX idx_careunit_vt_subj_unit ON careunit_stays_vt (subject_id, careunit);
+\end{lstlisting}
+
+\newpage
+\begin{lstlisting}
+-- 4. Relasi valid-time: riwayat perawatan intensif (ICU)
+CREATE TABLE icu_stays_vt (
+    stay_id        INTEGER PRIMARY KEY,
+    subject_id     INTEGER NOT NULL REFERENCES patients(subject_id),
+    hadm_id        INTEGER NOT NULL REFERENCES admissions_vt(hadm_id),
+    first_careunit VARCHAR(100) NOT NULL,
+    last_careunit  VARCHAR(100) NOT NULL,
+    vs             TIMESTAMP NOT NULL,  -- Waktu masuk ICU (intime)
+    ve             TIMESTAMP NOT NULL,  -- Waktu keluar ICU (outtime)
+    valid_period   TSRANGE GENERATED ALWAYS AS (tsrange(vs, ve, '[)')) STORED,
+    CONSTRAINT chk_icu_vt_valid CHECK (vs < ve),
+    -- Satu pasien tidak boleh memiliki dua masa ICU yang saling tumpang-tindih
+    CONSTRAINT excl_icu_no_overlap EXCLUDE USING gist (
+        subject_id WITH =,
+        valid_period WITH &&
+    )
+);
+-- Indeks GiST pada valid_period dan B-tree pada subject_id
+CREATE INDEX idx_icu_vt_period ON icu_stays_vt USING gist (valid_period);
+CREATE INDEX idx_icu_vt_subject ON icu_stays_vt (subject_id);
+
+-- 5. Relasi valid-time: riwayat pemberian resep obat (boleh tumpang-tindih)
+CREATE TABLE prescriptions_vt (
+    rx_id        BIGSERIAL PRIMARY KEY,
+    subject_id   INTEGER NOT NULL REFERENCES patients(subject_id),
+    hadm_id      INTEGER NOT NULL REFERENCES admissions_vt(hadm_id),
+    pharmacy_id  BIGINT NOT NULL,
+    drug         VARCHAR(150) NOT NULL,
+    drug_type    VARCHAR(20) NOT NULL,
+    dose_val_rx  VARCHAR(60),
+    dose_unit_rx VARCHAR(40),
+    route        VARCHAR(40),
+    vs           TIMESTAMP NOT NULL,  -- Awal resep berlaku (starttime)
+    ve           TIMESTAMP NOT NULL,  -- Akhir resep berlaku (stoptime)
+    valid_period TSRANGE GENERATED ALWAYS AS (tsrange(vs, ve, '[)')) STORED,
+    -- Tanpa exclusion constraint karena beberapa obat boleh aktif bersamaan
+    CONSTRAINT chk_rx_vt_valid CHECK (vs < ve)
+);
+-- Indeks GiST pada valid_period serta B-tree untuk pencarian obat dan admisi
+CREATE INDEX idx_rx_vt_period ON prescriptions_vt USING gist (valid_period);
+CREATE INDEX idx_rx_vt_subj_drug ON prescriptions_vt (subject_id, drug);
+CREATE INDEX idx_rx_vt_hadm ON prescriptions_vt (hadm_id);
+\end{lstlisting}
+{\raggedright\textit{\small Skrip DDL lengkap di atas tersimpan pada \texttt{sql/01\_ddl.sql},
+sedangkan pemuatan data CSV pada \texttt{sql/02\_load\_data.sql}.}\par}
+
+\subsection{Daftar User Defined Functions (UDF)}
+Seluruh fungsi berada pada skema \texttt{clinical\_vt} dan dikelompokkan berdasarkan kategori
+operasinya. Fungsi-fungsi yang mengembalikan hasil relasional dideklarasikan dengan
+\texttt{RETURNS TABLE}.
+
+\subsubsection*{A. Utilitas tipe \texttt{vt\_period} (\texttt{sql/01\_ddl.sql})}
+\begin{table}[H]
+\caption{Fungsi Utilitas}
+\footnotesize
+\begin{tabularx}{\textwidth}{|p{5.0cm}|X|}
+\hline
+\rowcolor{tblhead}
+\thcell{Fungsi} & \thcell{Keterangan} \\
+\hline
+\texttt{make\_vt\_period(vs, ve)}
+  & Membentuk \texttt{vt\_period}; mengembalikan \texttt{NULL} jika \texttt{vs >= ve}. \\
+\hline
+\rowcolor{tblalt}
+\texttt{vt\_to\_tsrange(vt\_period)}
+  & Mengonversi \texttt{vt\_period} menjadi \texttt{tsrange(vs, ve, '[)')}. \\
+\hline
+\texttt{tsrange\_to\_vt(tsrange)}
+  & Mengonversi \texttt{tsrange} kembali menjadi \texttt{vt\_period}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection*{B. Predikat Allen's 13 Interval Relationships
+(\texttt{sql/03\_allen\_predicates.sql})}
+Setiap predikat menerima dua \texttt{TSRANGE} \texttt{a} dan \texttt{b} dan mengembalikan
+\texttt{BOOLEAN}. Fungsi pembantu \texttt{\_allen\_valid\_pair(a, b)} memastikan kedua interval
+tidak \texttt{NULL}, tidak kosong, dan berbatas (tidak tak-hingga); jika tidak, predikat tidak
+bernilai \texttt{TRUE}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.9cm, y=0.52cm]
+    % Sumbu X 0..10
+    \draw[->, black!70] (0,0) -- (10.5,0);
+    \foreach \x in {0,1,...,10} {
+        \draw (\x,0) -- (\x,-0.15) node[below, font=\scriptsize] {\x};
+    }
+    \node[above right, font=\scriptsize\color{black!70}] at (4.1,13.6) {biru = interval A, abu-abu =
+    interval B = [3, 7)};
+
+    % Data 13 relasi: {row}/{label}/{a1}/{a2}
+    \foreach \row/\lbl/\aone/\atwo in {
+        13/before (b)/0/2,
+        12/after (bi)/8/10,
+        11/meets (m)/0/3,
+        10/met\_by (mi)/7/10,
+        9/overlaps (o)/1/5,
+        8/overlapped\_by (oi)/5/9,
+        7/starts (s)/3/5,
+        6/started\_by (si)/3/9,
+        5/during (d)/4/6,
+        4/contains (di)/2/8,
+        3/finishes (f)/5/7,
+        2/finished\_by (fi)/1/7,
+        1/equals (=)/3/7%
+    } {
+        \node[left, font=\scriptsize] at (-0.2, \row) {\lbl};
+        \fill[allenblue] (\aone, \row+0.05) rectangle (\atwo, \row+0.36);
+        \fill[allengrey] (3, \row-0.36) rectangle (7, \row-0.05);
+    }
+\end{tikzpicture}
+\caption{Tiga Belas Relasi Interval Allen (Interval A terhadap B = [3, 7))}
+\end{figure}
+
+\begin{table}[H]
+\caption{Predikat Allen dan Kondisinya pada Interval Setengah-Terbuka \texttt{[vs, ve)}}
+\footnotesize
+\begin{tabularx}{\textwidth}{|r|l|X|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{No} & \thcell{Relasi} & \thcell{Kondisi (a terhadap b)} & \thcell{Fungsi} \\
+\hline
+1 & before & \texttt{upper(a) < lower(b)} & \texttt{allen\_before(a, b)} \\
+\hline
+\rowcolor{tblalt}
+2 & after & \texttt{lower(a) > upper(b)} & \texttt{allen\_after(a, b)} \\
+\hline
+3 & meets & \texttt{upper(a) = lower(b)} & \texttt{allen\_meets(a, b)} \\
+\hline
+\rowcolor{tblalt}
+4 & met\_by & \texttt{lower(a) = upper(b)} & \texttt{allen\_met\_by(a, b)} \\
+\hline
+5
+  & overlaps
+  & \texttt{lower(a) < lower(b) < upper(a) < upper(b)}
+  & \texttt{allen\_overlaps(a, b)} \\
+\hline
+\rowcolor{tblalt}
+6
+  & overlapped\_by
+  & \texttt{lower(b) < lower(a) < upper(b) < upper(a)}
+  & \texttt{allen\_overlapped\_by(a, b)} \\
+\hline
+7
+  & starts
+  & \texttt{lower(a) = lower(b)} dan \texttt{upper(a) < upper(b)}
+  & \texttt{allen\_starts(a, b)} \\
+\hline
+\rowcolor{tblalt}
+8
+  & started\_by
+  & \texttt{lower(a) = lower(b)} dan \texttt{upper(a) > upper(b)}
+  & \texttt{allen\_started\_by(a, b)} \\
+\hline
+9
+  & during
+  & \texttt{lower(a) > lower(b)} dan \texttt{upper(a) < upper(b)}
+  & \texttt{allen\_during(a, b)} \\
+\hline
+\rowcolor{tblalt}
+10
+  & contains
+  & \texttt{lower(a) < lower(b)} dan \texttt{upper(a) > upper(b)}
+  & \texttt{allen\_contains(a, b)} \\
+\hline
+11
+  & finishes
+  & \texttt{lower(a) > lower(b)} dan \texttt{upper(a) = upper(b)}
+  & \texttt{allen\_finishes(a, b)} \\
+\hline
+\rowcolor{tblalt}
+12
+  & finished\_by
+  & \texttt{lower(a) < lower(b)} dan \texttt{upper(a) = upper(b)}
+  & \texttt{allen\_finished\_by(a, b)} \\
+\hline
+13
+  & equals
+  & \texttt{lower(a) = lower(b)} dan \texttt{upper(a) = upper(b)}
+  & \texttt{allen\_equals(a, b)} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Selain 13 predikat, tersedia pengklasifikasi \texttt{allen\_relation(a, b)} yang mengembalikan nama
+relasi sebagai \texttt{TEXT}, dengan tiga \textit{overload}: \texttt{(TSRANGE, TSRANGE)},
+\texttt{(vt\_period, vt\_period)}, dan \texttt{(vs\_a, ve\_a, vs\_b, ve\_b TIMESTAMP)}.
+
+\subsubsection*{C. Valid-Time DML (\texttt{sql/04\_temporal\_dml.sql})}
+\begin{table}[H]
+\caption{Fungsi Insert, Sequenced Update, dan Sequenced Delete}
+\footnotesize
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{6.3cm}|X|}
+\hline
+\rowcolor{tblhead}
+\thcell{Fungsi} & \thcell{Keterangan} \\
+\hline
+\texttt{vt\_insert\_careunit\_stay(subject\_id, hadm\_id, eventtype, careunit, vs, ve,
+    coalesce\_adjacent)}
+  & Insert dengan validasi interval dan deteksi konflik overlap; mengembalikan
+    \texttt{NOOP\_ALREADY\_EXISTS}, \texttt{INSERTED}, atau \texttt{INSERTED\_COALESCED}
+    (menggabungkan stay \textit{value-equivalent} yang bertumpuk/bertetangga bila
+    \texttt{coalesce\_adjacent = TRUE}). \\
+\hline
+\rowcolor{tblalt}
+\texttt{vt\_update\_careunit\_stay(subject\_id, careunit\_baru, eventtype\_baru, upd\_vs, upd\_ve)}
+  & \textit{Sequenced update}: mengubah unit hanya pada \texttt{[upd\_vs, upd\_ve)} dan memecah
+    interval lama menjadi \texttt{PRESERVED\_PREFIX}, \texttt{UPDATED\_SLICE},
+    \texttt{PRESERVED\_SUFFIX}. \\
+\hline
+\texttt{vt\_delete\_careunit\_stay(subject\_id, del\_vs, del\_ve)}
+  & \textit{Sequenced delete}: menghapus tepat \texttt{[del\_vs, del\_ve)}; interval yang terpotong
+    di-trim (\texttt{TRIMMED\_LEFT/RIGHT}) atau dibelah (\texttt{SPLIT\_LEFT/RIGHT\_RETAINED}), atau
+    dihapus penuh (\texttt{DELETED\_COMPLETELY}). \\
+\hline
+\rowcolor{tblalt}
+\texttt{vt\_insert\_prescription(...)}
+  & Insert resep dengan validasi interval; idempoten untuk resep yang identik
+    (\texttt{NOOP\_ALREADY\_EXISTS}). \\
+\hline
+\texttt{vt\_update\_prescription\_dose(subject\_id, drug, dosis\_baru, unit\_baru, upd\_vs,
+    upd\_ve)}
+  & \textit{Sequenced update} dosis obat pada sub-interval; sisa interval dipertahankan sebagai
+    prefix/suffix. \\
+\hline
+\rowcolor{tblalt}
+\texttt{vt\_delete\_prescription(subject\_id, drug, del\_vs, del\_ve)}
+  & \textit{Sequenced delete} periode obat pada \texttt{[del\_vs, del\_ve)} dengan trim atau split.
+    \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection*{D. Coalesce (\texttt{sql/05\_temporal\_algebra.sql})}
+\begin{table}[H]
+\caption{Fungsi Coalesce}
+\footnotesize
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{6.3cm}|X|}
+\hline
+\rowcolor{tblhead}
+\thcell{Fungsi} & \thcell{Keterangan} \\
+\hline
+\texttt{vt\_coalesce\_ranges(tsrange[])}
+  & Coalesce generik atas larik interval menggunakan \texttt{range\_agg()} dan \texttt{unnest()}. \\
+\hline
+\rowcolor{tblalt}
+\texttt{vt\_coalesce\_careunit\_stays(subject\_id)}
+  & Coalesce \texttt{careunit\_stays\_vt} per \texttt{(subject\_id, careunit)} dengan
+    \texttt{range\_agg} (multirange); menyertakan \texttt{merged\_tuple\_count}. \\
+\hline
+\texttt{vt\_coalesce\_careunit\_stays\_sql(subject\_id)}
+  & Coalesce yang sama dengan algoritma \textit{gap-and-island} berbasis window function; digunakan
+    untuk uji ekivalensi. \\
+\hline
+\rowcolor{tblalt}
+\texttt{vt\_coalesce\_prescriptions(subject\_id, pola\_obat)}
+  & Coalesce \texttt{prescriptions\_vt} per \texttt{(subject\_id, drug)}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection*{E. Operasi Aljabar Relasional Temporal (\texttt{sql/05\_temporal\_algebra.sql})}
+\begin{table}[H]
+\caption{Fungsi Operasi Temporal}
+\footnotesize
+\begin{tabularx}{\textwidth}{|p{2.9cm}|>{\raggedright\arraybackslash}p{5.1cm}|X|}
+\hline
+\rowcolor{tblhead}
+\thcell{Operasi} & \thcell{Fungsi} & \thcell{Keterangan} \\
+\hline
+Projection ($\pi^V$)
+  & \texttt{vt\_project\_careunit()}, \texttt{vt\_project\_prescription\_drugs()}
+  & Memproyeksikan ke \texttt{(subject\_id, careunit)} atau \texttt{(subject\_id, drug)} lalu
+    meng-coalesce timestamp tuple yang \textit{value-equivalent}. \\
+\hline
+\rowcolor{tblalt}
+Selection ($\sigma^V$)
+  & \texttt{vt\_select\_careunit()}, \texttt{vt\_select\_prescriptions()}
+  & Memilih tuple yang memenuhi predikat non-temporal (pola unit/obat, rute, pasien) dan opsional
+    jendela waktu \texttt{p\_window}. \\
+\hline
+Union ($\cup^V$)
+  & \texttt{vt\_union\_icu\_careunits()}
+  & Gabungan stay unit-ICU pada \texttt{careunit\_stays\_vt} dengan \texttt{icu\_stays\_vt},
+    di-coalesce untuk tuple \textit{value-equivalent}. \\
+\hline
+\rowcolor{tblalt}
+Set difference ($-^V$)
+  & \texttt{vt\_diff\_admission\_minus\_icu()}, \texttt{vt\_diff\_careunit\_minus\_icu()}
+  & Bagian interval $r_1$ yang tidak tercakup $r_2$, menggunakan selisih multirange sehingga satu
+    interval dapat terbelah menjadi dua fragmen. \\
+\hline
+Join ($\bowtie^V$)
+  & \texttt{vt\_join\_careunit\_prescriptions()}, \texttt{vt\_join\_admissions\_icu()}
+  & Join pada kunci yang sama dengan interval overlap; timestamp hasil adalah irisan
+    \texttt{x.valid\_period * y.valid\_period}, disertai relasi Allen. \\
+\hline
+\rowcolor{tblalt}
+Timeslice ($\tau^V$)
+  & \texttt{vt\_timeslice\_careunit()}, \texttt{vt\_timeslice\_prescriptions()},
+    \texttt{vt\_timeslice\_patient\_state()}
+  & Keadaan yang berlaku pada instan \texttt{p\_at} (\texttt{valid\_period @> p\_at});
+    \texttt{patient\_state} menggabungkan admisi, unit, status ICU, dan obat aktif. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Implementasi Lengkap Fungsi dan Skrip SQL/PL/pgSQL}
+Subbab ini memuat seluruh kode implementasi fungsi predikat Allen, DML \textit{valid-time},
+\textit{coalesce}, operator aljabar relasional temporal, serta pemuatan data dari folder
+\texttt{sql/}, disertai komentar ringkas berbahasa Indonesia.
+
+\subsubsection*{A. Predikat dan Pengklasifikasi 13 Relasi Allen
+(\texttt{sql/03\_allen\_predicates.sql})}
+\begin{lstlisting}
+SET search_path TO clinical_vt, public;
+
+-- Validasi pasangan interval: tidak NULL, tidak kosong, dan memiliki batas hingga
+CREATE OR REPLACE FUNCTION _allen_valid_pair(a TSRANGE, b TSRANGE)
+RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+    SELECT a IS NOT NULL AND b IS NOT NULL
+       AND NOT isempty(a) AND NOT isempty(b)
+       AND NOT lower_inf(a) AND NOT upper_inf(a)
+       AND NOT lower_inf(b) AND NOT upper_inf(b);
+$$;
+
+-- 1. before (a < b): a berakhir tepat sebelum b dimulai (ada celah)
+CREATE OR REPLACE FUNCTION allen_before(a TSRANGE, b TSRANGE)
+RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+    SELECT _allen_valid_pair(a, b) AND upper(a) < lower(b);
+$$;
+
+-- 2. after (a > b): a dimulai setelah b berakhir (ada celah)
+CREATE OR REPLACE FUNCTION allen_after(a TSRANGE, b TSRANGE)
+RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+    SELECT _allen_valid_pair(a, b) AND lower(a) > upper(b);
+$$;
+
+-- 3. meets (a m b): akhir a bertemu langsung dengan awal b
+CREATE OR REPLACE FUNCTION allen_meets(a TSRANGE, b TSRANGE)
+RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+    SELECT _allen_valid_pair(a, b) AND upper(a) = lower(b);
+$$;
+
+-- 4. met_by (a mi b): awal a bertemu langsung dengan akhir b
+CREATE OR REPLACE FUNCTION allen_met_by(a TSRANGE, b TSRANGE)
+RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+    SELECT _allen_valid_pair(a, b) AND lower(a) = upper(b);
+$$;
+
+-- 5. overlaps (a o b): a mulai lebih dulu dan bertumpuk sebagian dengan b
+CREATE OR REPLACE FUNCTION allen_overlaps(a TSRANGE, b TSRANGE)
+RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+    SELECT _allen_valid_pair(a, b)
+       AND lower(a) < lower(b)
+       AND lower(b) < upper(a)
+       AND upper(a) < upper(b);
+$$;
+
+-- 6. overlapped_by (a oi b): b mulai lebih dulu dan bertumpuk sebagian dengan a
+CREATE OR REPLACE FUNCTION allen_overlapped_by(a TSRANGE, b TSRANGE)
+RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+    SELECT _allen_valid_pair(a, b)
+       AND lower(b) < lower(a)
+       AND lower(a) < upper(b)
+       AND upper(b) < upper(a);
+$$;
+
+-- 7. starts (a s b): awal sama, tetapi a berakhir lebih cepat dari b
+CREATE OR REPLACE FUNCTION allen_starts(a TSRANGE, b TSRANGE)
+RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+    SELECT _allen_valid_pair(a, b)
+       AND lower(a) = lower(b)
+       AND upper(a) < upper(b);
+$$;
+
+-- 8. started_by (a si b): awal sama, tetapi a berakhir lebih lambat dari b
+CREATE OR REPLACE FUNCTION allen_started_by(a TSRANGE, b TSRANGE)
+RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+    SELECT _allen_valid_pair(a, b)
+       AND lower(a) = lower(b)
+       AND upper(a) > upper(b);
+$$;
+
+-- 9. during (a d b): a berada sepenuhnya di dalam interval b
+CREATE OR REPLACE FUNCTION allen_during(a TSRANGE, b TSRANGE)
+RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+    SELECT _allen_valid_pair(a, b)
+       AND lower(a) > lower(b)
+       AND upper(a) < upper(b);
+$$;
+
+-- 10. contains (a di b): a melingkupi sepenuhnya interval b
+CREATE OR REPLACE FUNCTION allen_contains(a TSRANGE, b TSRANGE)
+RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+    SELECT _allen_valid_pair(a, b)
+       AND lower(a) < lower(b)
+       AND upper(a) > upper(b);
+$$;
+
+-- 11. finishes (a f b): akhir sama, tetapi a dimulai lebih lambat dari b
+CREATE OR REPLACE FUNCTION allen_finishes(a TSRANGE, b TSRANGE)
+RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+    SELECT _allen_valid_pair(a, b)
+       AND lower(a) > lower(b)
+       AND upper(a) = upper(b);
+$$;
+
+-- 12. finished_by (a fi b): akhir sama, tetapi a dimulai lebih awal dari b
+CREATE OR REPLACE FUNCTION allen_finished_by(a TSRANGE, b TSRANGE)
+RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+    SELECT _allen_valid_pair(a, b)
+       AND lower(a) < lower(b)
+       AND upper(a) = upper(b);
+$$;
+
+-- 13. equals (a = b): batas awal dan batas akhir kedua interval sama persis
+CREATE OR REPLACE FUNCTION allen_equals(a TSRANGE, b TSRANGE)
+RETURNS BOOLEAN LANGUAGE sql IMMUTABLE AS $$
+    SELECT _allen_valid_pair(a, b)
+       AND lower(a) = lower(b)
+       AND upper(a) = upper(b);
+$$;
+\end{lstlisting}
+
+\begin{lstlisting}
+-- Pengklasifikasi utama: mengembalikan tepat satu nama relasi Allen (mutually exclusive)
+CREATE OR REPLACE FUNCTION allen_relation(a TSRANGE, b TSRANGE)
+RETURNS TEXT LANGUAGE sql IMMUTABLE AS $$
+    SELECT CASE
+        WHEN NOT _allen_valid_pair(a, b) THEN NULL
+        WHEN upper(a) < lower(b) THEN 'before'
+        WHEN lower(a) > upper(b) THEN 'after'
+        WHEN upper(a) = lower(b) THEN 'meets'
+        WHEN lower(a) = upper(b) THEN 'met_by'
+        WHEN lower(a) = lower(b) AND upper(a) = upper(b) THEN 'equals'
+        WHEN lower(a) = lower(b) AND upper(a) < upper(b) THEN 'starts'
+        WHEN lower(a) = lower(b) AND upper(a) > upper(b) THEN 'started_by'
+        WHEN upper(a) = upper(b) AND lower(a) > lower(b) THEN 'finishes'
+        WHEN upper(a) = upper(b) AND lower(a) < lower(b) THEN 'finished_by'
+        WHEN lower(a) > lower(b) AND upper(a) < upper(b) THEN 'during'
+        WHEN lower(a) < lower(b) AND upper(a) > upper(b) THEN 'contains'
+        WHEN lower(a) < lower(b) AND upper(a) > lower(b)
+             AND upper(a) < upper(b) THEN 'overlaps'
+        WHEN lower(a) > lower(b) AND lower(a) < upper(b)
+             AND upper(a) > upper(b) THEN 'overlapped_by'
+    END;
+$$;
+
+-- Overload untuk tipe komposit buatan vt_period
+CREATE OR REPLACE FUNCTION allen_relation(a vt_period, b vt_period)
+RETURNS TEXT LANGUAGE sql IMMUTABLE AS $$
+    SELECT allen_relation(vt_to_tsrange(a), vt_to_tsrange(b));
+$$;
+
+-- Overload untuk pasangan timestamp mentah (vs, ve)
+CREATE OR REPLACE FUNCTION allen_relation(
+    a_vs TIMESTAMP, a_ve TIMESTAMP,
+    b_vs TIMESTAMP, b_ve TIMESTAMP
+)
+RETURNS TEXT LANGUAGE sql IMMUTABLE AS $$
+    SELECT allen_relation(tsrange(a_vs, a_ve, '[)'), tsrange(b_vs, b_ve, '[)'));
+$$;
+\end{lstlisting}
+
+\newpage
+\subsubsection*{B. Operasi Valid-Time DML (\texttt{sql/04\_temporal\_dml.sql})}
+\begin{lstlisting}
+SET search_path TO clinical_vt, public;
+
+-- Sekuens transfer_id baru (mulai 40000001) agar tidak bentrok dengan ID MIMIC-IV
+CREATE SEQUENCE IF NOT EXISTS seq_careunit_transfer_id
+    START WITH 40000001 INCREMENT BY 1;
+
+-- 1. Valid-time INSERT untuk careunit_stays_vt (mendukung coalesce stay bertetangga)
+CREATE OR REPLACE FUNCTION vt_insert_careunit_stay(
+    p_subject_id        INTEGER,
+    p_hadm_id           INTEGER,
+    p_eventtype         VARCHAR(20),
+    p_careunit          VARCHAR(100),
+    p_vs                TIMESTAMP,
+    p_ve                TIMESTAMP,
+    p_coalesce_adjacent BOOLEAN DEFAULT FALSE
+)
+RETURNS TABLE (
+    action TEXT, transfer_id INTEGER, subject_id INTEGER,
+    hadm_id INTEGER, careunit VARCHAR(100), vs TIMESTAMP, ve TIMESTAMP
+)
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_range    TSRANGE;
+    v_exact_id INTEGER;
+    v_merged   TSRANGE;
+    v_new_id   INTEGER;
+    v_conflict RECORD;
+BEGIN
+    -- Validasi batas interval [vs, ve)
+    IF p_vs IS NULL OR p_ve IS NULL OR p_vs >= p_ve THEN
+        RAISE EXCEPTION 'Invalid valid-time interval: vs (%) >= ve (%)', p_vs, p_ve;
+    END IF;
+    v_range := tsrange(p_vs, p_ve, '[)');
+
+    -- Kasus 1: tuple identik sudah ada -> abaikan (no-op)
+    SELECT c.transfer_id INTO v_exact_id
+    FROM careunit_stays_vt c
+    WHERE c.subject_id = p_subject_id AND c.careunit = p_careunit
+      AND c.valid_period = v_range
+    LIMIT 1;
+    IF v_exact_id IS NOT NULL THEN
+        RETURN QUERY
+        SELECT 'NOOP_ALREADY_EXISTS'::TEXT, c.transfer_id, c.subject_id,
+               c.hadm_id, c.careunit, c.vs, c.ve
+        FROM careunit_stays_vt c WHERE c.transfer_id = v_exact_id;
+        RETURN;
+    END IF;
+
+    -- Kasus 2: tolak jika tumpang-tindih dengan unit lain (atau tanpa coalesce)
+    SELECT c.transfer_id, c.careunit, c.vs, c.ve INTO v_conflict
+    FROM careunit_stays_vt c
+    WHERE c.subject_id = p_subject_id AND c.valid_period && v_range
+      AND (NOT p_coalesce_adjacent OR c.careunit <> p_careunit)
+    LIMIT 1;
+    IF v_conflict IS NOT NULL THEN
+        RAISE EXCEPTION 'Temporal overlap conflict for subject_id=%: stay % (% [%, %))',
+            p_subject_id, v_conflict.transfer_id, v_conflict.careunit,
+            v_conflict.vs, v_conflict.ve;
+    END IF;
+
+    -- Kasus 3: gabung (coalesce) dengan stay sejenis yang bertetangga/bertumpuk
+    IF p_coalesce_adjacent THEN
+        WITH matched AS (
+            SELECT c.transfer_id, c.valid_period FROM careunit_stays_vt c
+            WHERE c.subject_id = p_subject_id AND c.careunit = p_careunit
+              AND (c.valid_period && v_range OR c.valid_period -|- v_range)
+        ),
+        merged_m AS (
+            SELECT COALESCE(range_agg(valid_period), '{}'::TSMULTIRANGE)
+                   + v_range::TSMULTIRANGE AS mr
+            FROM matched
+        ),
+        deleted AS (
+            DELETE FROM careunit_stays_vt c USING matched m
+            WHERE c.transfer_id = m.transfer_id RETURNING c.transfer_id
+        )
+        SELECT unnest(mr) INTO v_merged FROM merged_m;
+
+        v_new_id := nextval('seq_careunit_transfer_id');
+        INSERT INTO careunit_stays_vt
+            (transfer_id, subject_id, hadm_id, eventtype, careunit, vs, ve)
+        VALUES (v_new_id, p_subject_id, p_hadm_id, p_eventtype,
+                p_careunit, lower(v_merged), upper(v_merged));
+        RETURN QUERY
+        SELECT 'INSERTED_COALESCED'::TEXT, c.transfer_id, c.subject_id,
+               c.hadm_id, c.careunit, c.vs, c.ve
+        FROM careunit_stays_vt c WHERE c.transfer_id = v_new_id;
+        RETURN;
+    END IF;
+
+    -- Kasus 4: penyisipan standar tanpa tumpang-tindih
+    v_new_id := nextval('seq_careunit_transfer_id');
+    INSERT INTO careunit_stays_vt
+        (transfer_id, subject_id, hadm_id, eventtype, careunit, vs, ve)
+    VALUES (v_new_id, p_subject_id, p_hadm_id, p_eventtype, p_careunit, p_vs, p_ve);
+    RETURN QUERY
+    SELECT 'INSERTED'::TEXT, c.transfer_id, c.subject_id,
+           c.hadm_id, c.careunit, c.vs, c.ve
+    FROM careunit_stays_vt c WHERE c.transfer_id = v_new_id;
+END;
+$$;
+\end{lstlisting}
+
+\begin{lstlisting}
+-- 2. Sequenced UPDATE pada careunit_stays_vt: memecah tuple hingga 3 fragmen
+CREATE OR REPLACE FUNCTION vt_update_careunit_stay(
+    p_subject_id    INTEGER,
+    p_new_careunit  VARCHAR(100),
+    p_new_eventtype VARCHAR(20),
+    p_upd_vs        TIMESTAMP,
+    p_upd_ve        TIMESTAMP
+)
+RETURNS TABLE (
+    segment_role TEXT, transfer_id INTEGER, subject_id INTEGER, hadm_id INTEGER,
+    eventtype VARCHAR(20), careunit VARCHAR(100), vs TIMESTAMP, ve TIMESTAMP
+)
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_upd_range TSRANGE;
+    v_rec       RECORD;
+    v_id        INTEGER;
+BEGIN
+    IF p_upd_vs IS NULL OR p_upd_ve IS NULL OR p_upd_vs >= p_upd_ve THEN
+        RAISE EXCEPTION 'Invalid update interval: vs (%) >= ve (%)', p_upd_vs, p_upd_ve;
+    END IF;
+    v_upd_range := tsrange(p_upd_vs, p_upd_ve, '[)');
+
+    -- Iterasi seluruh stay yang beririsan dengan interval pembaruan
+    FOR v_rec IN
+        SELECT * FROM careunit_stays_vt c
+        WHERE c.subject_id = p_subject_id AND c.valid_period && v_upd_range
+        ORDER BY c.vs
+    LOOP
+        -- Hapus tuple lama terlebih dahulu agar tidak melanggar exclusion constraint
+        DELETE FROM careunit_stays_vt c WHERE c.transfer_id = v_rec.transfer_id;
+
+        -- Fragmen kiri yang tidak berubah: [v_rec.vs, p_upd_vs)
+        IF v_rec.vs < p_upd_vs THEN
+            INSERT INTO careunit_stays_vt
+                (transfer_id, subject_id, hadm_id, eventtype, careunit, vs, ve)
+            VALUES (v_rec.transfer_id, v_rec.subject_id, v_rec.hadm_id,
+                    v_rec.eventtype, v_rec.careunit, v_rec.vs, p_upd_vs);
+            segment_role := 'PRESERVED_PREFIX'; transfer_id := v_rec.transfer_id;
+            subject_id := v_rec.subject_id; hadm_id := v_rec.hadm_id;
+            eventtype := v_rec.eventtype; careunit := v_rec.careunit;
+            vs := v_rec.vs; ve := p_upd_vs;
+            RETURN NEXT;
+        END IF;
+
+        -- Fragmen irisan yang diperbarui ke unit baru
+        v_id := CASE WHEN v_rec.vs >= p_upd_vs THEN v_rec.transfer_id
+                     ELSE nextval('seq_careunit_transfer_id') END;
+        INSERT INTO careunit_stays_vt
+            (transfer_id, subject_id, hadm_id, eventtype, careunit, vs, ve)
+        VALUES (v_id, v_rec.subject_id, v_rec.hadm_id, p_new_eventtype,
+                p_new_careunit, GREATEST(v_rec.vs, p_upd_vs),
+                LEAST(v_rec.ve, p_upd_ve));
+        segment_role := 'UPDATED_SLICE'; transfer_id := v_id;
+        subject_id := v_rec.subject_id; hadm_id := v_rec.hadm_id;
+        eventtype := p_new_eventtype; careunit := p_new_careunit;
+        vs := GREATEST(v_rec.vs, p_upd_vs); ve := LEAST(v_rec.ve, p_upd_ve);
+        RETURN NEXT;
+
+        -- Fragmen kanan yang tidak berubah: [p_upd_ve, v_rec.ve)
+        IF v_rec.ve > p_upd_ve THEN
+            v_id := nextval('seq_careunit_transfer_id');
+            INSERT INTO careunit_stays_vt
+                (transfer_id, subject_id, hadm_id, eventtype, careunit, vs, ve)
+            VALUES (v_id, v_rec.subject_id, v_rec.hadm_id,
+                    v_rec.eventtype, v_rec.careunit, p_upd_ve, v_rec.ve);
+            segment_role := 'PRESERVED_SUFFIX'; transfer_id := v_id;
+            subject_id := v_rec.subject_id; hadm_id := v_rec.hadm_id;
+            eventtype := v_rec.eventtype; careunit := v_rec.careunit;
+            vs := p_upd_ve; ve := v_rec.ve;
+            RETURN NEXT;
+        END IF;
+    END LOOP;
+END;
+$$;
+\end{lstlisting}
+
+\begin{lstlisting}
+-- 3. Sequenced DELETE pada careunit_stays_vt: menghapus, memangkas, atau membelah stay
+CREATE OR REPLACE FUNCTION vt_delete_careunit_stay(
+    p_subject_id INTEGER, p_del_vs TIMESTAMP, p_del_ve TIMESTAMP
+)
+RETURNS TABLE (
+    action TEXT, transfer_id INTEGER, subject_id INTEGER,
+    careunit VARCHAR(100), vs TIMESTAMP, ve TIMESTAMP
+)
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_del_range TSRANGE;
+    v_rec       RECORD;
+    v_new_id    INTEGER;
+BEGIN
+    IF p_del_vs IS NULL OR p_del_ve IS NULL OR p_del_vs >= p_del_ve THEN
+        RAISE EXCEPTION 'Invalid delete interval: vs (%) >= ve (%)', p_del_vs, p_del_ve;
+    END IF;
+    v_del_range := tsrange(p_del_vs, p_del_ve, '[)');
+
+    FOR v_rec IN
+        SELECT * FROM careunit_stays_vt c
+        WHERE c.subject_id = p_subject_id AND c.valid_period && v_del_range
+        ORDER BY c.vs
+    LOOP
+        DELETE FROM careunit_stays_vt c WHERE c.transfer_id = v_rec.transfer_id;
+
+        -- Kasus terhapus penuh (seluruh interval tercakup rentang hapus)
+        IF v_rec.vs >= p_del_vs AND v_rec.ve <= p_del_ve THEN
+            action := 'DELETED_COMPLETELY'; transfer_id := v_rec.transfer_id;
+            subject_id := v_rec.subject_id; careunit := v_rec.careunit;
+            vs := v_rec.vs; ve := v_rec.ve;
+            RETURN NEXT; CONTINUE;
+        END IF;
+
+        -- Pertahankan sisa kiri jika awal stay sebelum p_del_vs
+        IF v_rec.vs < p_del_vs THEN
+            INSERT INTO careunit_stays_vt
+                (transfer_id, subject_id, hadm_id, eventtype, careunit, vs, ve)
+            VALUES (v_rec.transfer_id, v_rec.subject_id, v_rec.hadm_id,
+                    v_rec.eventtype, v_rec.careunit, v_rec.vs, p_del_vs);
+            action := CASE WHEN v_rec.ve > p_del_ve THEN 'SPLIT_LEFT_RETAINED'
+                           ELSE 'TRIMMED_RIGHT' END;
+            transfer_id := v_rec.transfer_id; subject_id := v_rec.subject_id;
+            careunit := v_rec.careunit; vs := v_rec.vs; ve := p_del_vs;
+            RETURN NEXT;
+        END IF;
+
+        -- Pertahankan sisa kanan jika akhir stay sesudah p_del_ve
+        IF v_rec.ve > p_del_ve THEN
+            v_new_id := CASE WHEN v_rec.vs < p_del_vs
+                             THEN nextval('seq_careunit_transfer_id')
+                             ELSE v_rec.transfer_id END;
+            INSERT INTO careunit_stays_vt
+                (transfer_id, subject_id, hadm_id, eventtype, careunit, vs, ve)
+            VALUES (v_new_id, v_rec.subject_id, v_rec.hadm_id,
+                    v_rec.eventtype, v_rec.careunit, p_del_ve, v_rec.ve);
+            action := CASE WHEN v_rec.vs < p_del_vs THEN 'SPLIT_RIGHT_RETAINED'
+                           ELSE 'TRIMMED_LEFT' END;
+            transfer_id := v_new_id; subject_id := v_rec.subject_id;
+            careunit := v_rec.careunit; vs := p_del_ve; ve := v_rec.ve;
+            RETURN NEXT;
+        END IF;
+    END LOOP;
+END;
+$$;
+\end{lstlisting}
+
+\begin{lstlisting}
+-- 4a. Valid-time INSERT untuk prescriptions_vt (mencegah duplikasi resep identik)
+CREATE OR REPLACE FUNCTION vt_insert_prescription(
+    p_subject_id INTEGER, p_hadm_id INTEGER, p_pharmacy_id BIGINT,
+    p_drug VARCHAR(150), p_drug_type VARCHAR(20), p_dose_val_rx VARCHAR(60),
+    p_dose_unit_rx VARCHAR(40), p_route VARCHAR(40),
+    p_vs TIMESTAMP, p_ve TIMESTAMP
+)
+RETURNS TABLE (
+    action TEXT, rx_id BIGINT, drug VARCHAR(150),
+    dose TEXT, vs TIMESTAMP, ve TIMESTAMP
+)
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_existing_id BIGINT;
+    v_new_id      BIGINT;
+BEGIN
+    IF p_vs IS NULL OR p_ve IS NULL OR p_vs >= p_ve THEN
+        RAISE EXCEPTION 'Invalid valid-time interval: vs (%) >= ve (%)', p_vs, p_ve;
+    END IF;
+
+    -- Cek apakah resep dengan obat, dosis, dan interval sama sudah ada
+    SELECT p.rx_id INTO v_existing_id FROM prescriptions_vt p
+    WHERE p.subject_id = p_subject_id AND p.hadm_id = p_hadm_id
+      AND p.drug = p_drug
+      AND COALESCE(p.dose_val_rx, '') = COALESCE(p_dose_val_rx, '')
+      AND p.valid_period = tsrange(p_vs, p_ve, '[)')
+    LIMIT 1;
+    IF v_existing_id IS NOT NULL THEN
+        RETURN QUERY
+        SELECT 'NOOP_ALREADY_EXISTS'::TEXT, p.rx_id, p.drug,
+               TRIM(COALESCE(p.dose_val_rx, '') || ' ' || COALESCE(p.dose_unit_rx, '')),
+               p.vs, p.ve
+        FROM prescriptions_vt p WHERE p.rx_id = v_existing_id;
+        RETURN;
+    END IF;
+
+    -- Sisipkan resep baru dan kembalikan rx_id hasil BIGSERIAL
+    INSERT INTO prescriptions_vt (subject_id, hadm_id, pharmacy_id, drug, drug_type,
+        dose_val_rx, dose_unit_rx, route, vs, ve)
+    VALUES (p_subject_id, p_hadm_id, p_pharmacy_id, p_drug, p_drug_type,
+        p_dose_val_rx, p_dose_unit_rx, p_route, p_vs, p_ve)
+    RETURNING prescriptions_vt.rx_id INTO v_new_id;
+
+    RETURN QUERY
+    SELECT 'INSERTED'::TEXT, p.rx_id, p.drug,
+           TRIM(COALESCE(p.dose_val_rx, '') || ' ' || COALESCE(p.dose_unit_rx, '')),
+           p.vs, p.ve
+    FROM prescriptions_vt p WHERE p.rx_id = v_new_id;
+END;
+$$;
+
+-- 4b. Sequenced UPDATE dosis obat pada sub-interval [p_upd_vs, p_upd_ve)
+CREATE OR REPLACE FUNCTION vt_update_prescription_dose(
+    p_subject_id INTEGER, p_drug VARCHAR(150), p_new_dose_val VARCHAR(60),
+    p_new_dose_unit VARCHAR(40), p_upd_vs TIMESTAMP, p_upd_ve TIMESTAMP
+)
+RETURNS TABLE (
+    segment_role TEXT, rx_id BIGINT, drug VARCHAR(150),
+    dose_val_rx VARCHAR(60), dose_unit_rx VARCHAR(40), vs TIMESTAMP, ve TIMESTAMP
+)
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_upd_range TSRANGE;
+    v_rec       RECORD;
+    v_new_id    BIGINT;
+BEGIN
+    IF p_upd_vs IS NULL OR p_upd_ve IS NULL OR p_upd_vs >= p_upd_ve THEN
+        RAISE EXCEPTION 'Invalid update interval: vs (%) >= ve (%)', p_upd_vs, p_upd_ve;
+    END IF;
+    v_upd_range := tsrange(p_upd_vs, p_upd_ve, '[)');
+
+    FOR v_rec IN
+        SELECT * FROM prescriptions_vt p
+        WHERE p.subject_id = p_subject_id AND p.drug = p_drug
+          AND p.valid_period && v_upd_range
+        ORDER BY p.vs, p.rx_id
+    LOOP
+        DELETE FROM prescriptions_vt p WHERE p.rx_id = v_rec.rx_id;
+
+        -- Fragmen kiri dengan dosis lama
+        IF v_rec.vs < p_upd_vs THEN
+            INSERT INTO prescriptions_vt (subject_id, hadm_id, pharmacy_id, drug,
+                drug_type, dose_val_rx, dose_unit_rx, route, vs, ve)
+            VALUES (v_rec.subject_id, v_rec.hadm_id, v_rec.pharmacy_id, v_rec.drug,
+                v_rec.drug_type, v_rec.dose_val_rx, v_rec.dose_unit_rx,
+                v_rec.route, v_rec.vs, p_upd_vs)
+            RETURNING prescriptions_vt.rx_id INTO v_new_id;
+            segment_role := 'PRESERVED_PREFIX'; rx_id := v_new_id; drug := v_rec.drug;
+            dose_val_rx := v_rec.dose_val_rx; dose_unit_rx := v_rec.dose_unit_rx;
+            vs := v_rec.vs; ve := p_upd_vs;
+            RETURN NEXT;
+        END IF;
+
+        -- Fragmen irisan dengan dosis baru
+        INSERT INTO prescriptions_vt (subject_id, hadm_id, pharmacy_id, drug,
+            drug_type, dose_val_rx, dose_unit_rx, route, vs, ve)
+        VALUES (v_rec.subject_id, v_rec.hadm_id, v_rec.pharmacy_id, v_rec.drug,
+            v_rec.drug_type, p_new_dose_val, p_new_dose_unit, v_rec.route,
+            GREATEST(v_rec.vs, p_upd_vs), LEAST(v_rec.ve, p_upd_ve))
+        RETURNING prescriptions_vt.rx_id INTO v_new_id;
+        segment_role := 'UPDATED_SLICE'; rx_id := v_new_id; drug := v_rec.drug;
+        dose_val_rx := p_new_dose_val; dose_unit_rx := p_new_dose_unit;
+        vs := GREATEST(v_rec.vs, p_upd_vs); ve := LEAST(v_rec.ve, p_upd_ve);
+        RETURN NEXT;
+
+        -- Fragmen kanan dengan dosis lama
+        IF v_rec.ve > p_upd_ve THEN
+            INSERT INTO prescriptions_vt (subject_id, hadm_id, pharmacy_id, drug,
+                drug_type, dose_val_rx, dose_unit_rx, route, vs, ve)
+            VALUES (v_rec.subject_id, v_rec.hadm_id, v_rec.pharmacy_id, v_rec.drug,
+                v_rec.drug_type, v_rec.dose_val_rx, v_rec.dose_unit_rx,
+                v_rec.route, p_upd_ve, v_rec.ve)
+            RETURNING prescriptions_vt.rx_id INTO v_new_id;
+            segment_role := 'PRESERVED_SUFFIX'; rx_id := v_new_id; drug := v_rec.drug;
+            dose_val_rx := v_rec.dose_val_rx; dose_unit_rx := v_rec.dose_unit_rx;
+            vs := p_upd_ve; ve := v_rec.ve;
+            RETURN NEXT;
+        END IF;
+    END LOOP;
+END;
+$$;
+
+-- 4c. Sequenced DELETE resep obat pada sub-interval [p_del_vs, p_del_ve)
+CREATE OR REPLACE FUNCTION vt_delete_prescription(
+    p_subject_id INTEGER, p_drug VARCHAR(150), p_del_vs TIMESTAMP, p_del_ve TIMESTAMP
+)
+RETURNS TABLE (
+    action TEXT, rx_id BIGINT, drug VARCHAR(150), vs TIMESTAMP, ve TIMESTAMP
+)
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_del_range TSRANGE;
+    v_rec       RECORD;
+    v_new_id    BIGINT;
+BEGIN
+    IF p_del_vs IS NULL OR p_del_ve IS NULL OR p_del_vs >= p_del_ve THEN
+        RAISE EXCEPTION 'Invalid delete interval: vs (%) >= ve (%)', p_del_vs, p_del_ve;
+    END IF;
+    v_del_range := tsrange(p_del_vs, p_del_ve, '[)');
+
+    FOR v_rec IN
+        SELECT * FROM prescriptions_vt p
+        WHERE p.subject_id = p_subject_id AND p.drug = p_drug
+          AND p.valid_period && v_del_range
+        ORDER BY p.vs, p.rx_id
+    LOOP
+        DELETE FROM prescriptions_vt p WHERE p.rx_id = v_rec.rx_id;
+
+        -- Terhapus penuh jika seluruh masa resep berada di dalam rentang hapus
+        IF v_rec.vs >= p_del_vs AND v_rec.ve <= p_del_ve THEN
+            action := 'DELETED_COMPLETELY'; rx_id := v_rec.rx_id; drug := v_rec.drug;
+            vs := v_rec.vs; ve := v_rec.ve;
+            RETURN NEXT; CONTINUE;
+        END IF;
+
+        -- Simpan sisa kiri resep sebelum p_del_vs
+        IF v_rec.vs < p_del_vs THEN
+            INSERT INTO prescriptions_vt (subject_id, hadm_id, pharmacy_id, drug,
+                drug_type, dose_val_rx, dose_unit_rx, route, vs, ve)
+            VALUES (v_rec.subject_id, v_rec.hadm_id, v_rec.pharmacy_id, v_rec.drug,
+                v_rec.drug_type, v_rec.dose_val_rx, v_rec.dose_unit_rx,
+                v_rec.route, v_rec.vs, p_del_vs)
+            RETURNING prescriptions_vt.rx_id INTO v_new_id;
+            action := CASE WHEN v_rec.ve > p_del_ve THEN 'SPLIT_LEFT_RETAINED'
+                           ELSE 'TRIMMED_RIGHT' END;
+            rx_id := v_new_id; drug := v_rec.drug; vs := v_rec.vs; ve := p_del_vs;
+            RETURN NEXT;
+        END IF;
+
+        -- Simpan sisa kanan resep sesudah p_del_ve
+        IF v_rec.ve > p_del_ve THEN
+            INSERT INTO prescriptions_vt (subject_id, hadm_id, pharmacy_id, drug,
+                drug_type, dose_val_rx, dose_unit_rx, route, vs, ve)
+            VALUES (v_rec.subject_id, v_rec.hadm_id, v_rec.pharmacy_id, v_rec.drug,
+                v_rec.drug_type, v_rec.dose_val_rx, v_rec.dose_unit_rx,
+                v_rec.route, p_del_ve, v_rec.ve)
+            RETURNING prescriptions_vt.rx_id INTO v_new_id;
+            action := CASE WHEN v_rec.vs < p_del_vs THEN 'SPLIT_RIGHT_RETAINED'
+                           ELSE 'TRIMMED_LEFT' END;
+            rx_id := v_new_id; drug := v_rec.drug; vs := p_del_ve; ve := v_rec.ve;
+            RETURN NEXT;
+        END IF;
+    END LOOP;
+END;
+$$;
+\end{lstlisting}
+
+\newpage
+\subsubsection*{C. Fungsi Coalesce dan Aljabar Relasional Temporal
+(\texttt{sql/05\_temporal\_algebra.sql})}
+\begin{lstlisting}
+SET search_path TO clinical_vt, public;
+
+-- 1a. Coalesce generik atas larik interval TSRANGE[] menggunakan range_agg()
+CREATE OR REPLACE FUNCTION vt_coalesce_ranges(p_ranges TSRANGE[])
+RETURNS SETOF TSRANGE LANGUAGE sql IMMUTABLE AS $$
+    SELECT unnest(range_agg(r))
+    FROM unnest(p_ranges) AS r
+    WHERE r IS NOT NULL AND NOT isempty(r);
+$$;
+
+-- 1b. Coalesce careunit_stays_vt per (subject_id, careunit) berbasis multirange
+CREATE OR REPLACE FUNCTION vt_coalesce_careunit_stays(p_subject_id INTEGER DEFAULT NULL)
+RETURNS TABLE (
+    subject_id INTEGER, careunit VARCHAR(100), vs TIMESTAMP, ve TIMESTAMP,
+    valid_period TSRANGE, merged_tuple_count BIGINT
+)
+LANGUAGE sql STABLE AS $$
+    WITH grouped AS (
+        SELECT c.subject_id, c.careunit, range_agg(c.valid_period) AS mr
+        FROM careunit_stays_vt c
+        WHERE p_subject_id IS NULL OR c.subject_id = p_subject_id
+        GROUP BY c.subject_id, c.careunit
+    ),
+    unpacked AS (
+        SELECT g.subject_id, g.careunit, unnest(g.mr) AS coalesced_period
+        FROM grouped g
+    )
+    SELECT u.subject_id, u.careunit,
+           lower(u.coalesced_period) AS vs, upper(u.coalesced_period) AS ve,
+           u.coalesced_period AS valid_period,
+           (SELECT COUNT(*) FROM careunit_stays_vt c2
+            WHERE c2.subject_id = u.subject_id AND c2.careunit = u.careunit
+              AND c2.valid_period <@ u.coalesced_period) AS merged_tuple_count
+    FROM unpacked u
+    ORDER BY u.subject_id, lower(u.coalesced_period);
+$$;
+
+-- 1c. Coalesce careunit_stays_vt dengan algoritma gap-and-island (window function)
+CREATE OR REPLACE FUNCTION vt_coalesce_careunit_stays_sql(
+    p_subject_id INTEGER DEFAULT NULL
+)
+RETURNS TABLE (
+    subject_id INTEGER, careunit VARCHAR(100), vs TIMESTAMP, ve TIMESTAMP,
+    valid_period TSRANGE, merged_tuple_count BIGINT
+)
+LANGUAGE sql STABLE AS $$
+    WITH ordered AS (
+        SELECT c.subject_id, c.careunit, c.vs, c.ve,
+               MAX(c.ve) OVER (
+                   PARTITION BY c.subject_id, c.careunit ORDER BY c.vs, c.ve
+                   ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+               ) AS prev_max_ve
+        FROM careunit_stays_vt c
+        WHERE p_subject_id IS NULL OR c.subject_id = p_subject_id
+    ),
+    flagged AS (
+        -- Island baru dimulai hanya jika vs > prev_max_ve (bukan >= agar meets ikut gabung)
+        SELECT subject_id, careunit, vs, ve,
+               CASE WHEN prev_max_ve IS NULL OR vs > prev_max_ve THEN 1 ELSE 0
+               END AS is_new_island
+        FROM ordered
+    ),
+    islands AS (
+        SELECT subject_id, careunit, vs, ve,
+               SUM(is_new_island) OVER (
+                   PARTITION BY subject_id, careunit ORDER BY vs, ve
+               ) AS island_id
+        FROM flagged
+    )
+    SELECT subject_id, careunit, MIN(vs) AS vs, MAX(ve) AS ve,
+           tsrange(MIN(vs), MAX(ve), '[)') AS valid_period,
+           COUNT(*) AS merged_tuple_count
+    FROM islands
+    GROUP BY subject_id, careunit, island_id
+    ORDER BY subject_id, MIN(vs);
+$$;
+
+-- 1d. Coalesce prescriptions_vt per (subject_id, drug) berbasis multirange
+CREATE OR REPLACE FUNCTION vt_coalesce_prescriptions(
+    p_subject_id INTEGER DEFAULT NULL, p_drug_pattern TEXT DEFAULT '%'
+)
+RETURNS TABLE (
+    subject_id INTEGER, drug VARCHAR(150), vs TIMESTAMP, ve TIMESTAMP,
+    valid_period TSRANGE, merged_tuple_count BIGINT
+)
+LANGUAGE sql STABLE AS $$
+    WITH grouped AS (
+        SELECT p.subject_id, p.drug, range_agg(p.valid_period) AS mr
+        FROM prescriptions_vt p
+        WHERE (p_subject_id IS NULL OR p.subject_id = p_subject_id)
+          AND p.drug ILIKE p_drug_pattern
+        GROUP BY p.subject_id, p.drug
+    ),
+    unpacked AS (
+        SELECT g.subject_id, g.drug, unnest(g.mr) AS coalesced_period
+        FROM grouped g
+    )
+    SELECT u.subject_id, u.drug,
+           lower(u.coalesced_period) AS vs, upper(u.coalesced_period) AS ve,
+           u.coalesced_period AS valid_period,
+           (SELECT COUNT(*) FROM prescriptions_vt p2
+            WHERE p2.subject_id = u.subject_id AND p2.drug = u.drug
+              AND p2.valid_period <@ u.coalesced_period) AS merged_tuple_count
+    FROM unpacked u
+    ORDER BY u.subject_id, u.drug, lower(u.coalesced_period);
+$$;
+\end{lstlisting}
+
+\begin{lstlisting}
+-- 2a. Temporal PROJECTION careunit_stays_vt ke (subject_id, careunit) + coalesce
+CREATE OR REPLACE FUNCTION vt_project_careunit(p_subject_id INTEGER DEFAULT NULL)
+RETURNS TABLE (
+    subject_id INTEGER, careunit VARCHAR(100),
+    vs TIMESTAMP, ve TIMESTAMP, valid_period TSRANGE
+)
+LANGUAGE sql STABLE AS $$
+    SELECT subject_id, careunit, vs, ve, valid_period
+    FROM vt_coalesce_careunit_stays(p_subject_id);
+$$;
+
+-- 2b. Temporal PROJECTION prescriptions_vt ke (subject_id, drug) + coalesce
+CREATE OR REPLACE FUNCTION vt_project_prescription_drugs(
+    p_subject_id INTEGER DEFAULT NULL, p_drug_pattern TEXT DEFAULT '%'
+)
+RETURNS TABLE (
+    subject_id INTEGER, drug VARCHAR(150),
+    vs TIMESTAMP, ve TIMESTAMP, valid_period TSRANGE
+)
+LANGUAGE sql STABLE AS $$
+    SELECT subject_id, drug, vs, ve, valid_period
+    FROM vt_coalesce_prescriptions(p_subject_id, p_drug_pattern);
+$$;
+
+-- 3a. Temporal SELECTION pada careunit_stays_vt (pola unit, pasien, jendela waktu)
+CREATE OR REPLACE FUNCTION vt_select_careunit(
+    p_careunit_pattern TEXT DEFAULT '%',
+    p_subject_id       INTEGER DEFAULT NULL,
+    p_window           TSRANGE DEFAULT NULL
+)
+RETURNS TABLE (
+    transfer_id INTEGER, subject_id INTEGER, hadm_id INTEGER, eventtype VARCHAR(20),
+    careunit VARCHAR(100), vs TIMESTAMP, ve TIMESTAMP, valid_period TSRANGE
+)
+LANGUAGE sql STABLE AS $$
+    SELECT c.transfer_id, c.subject_id, c.hadm_id, c.eventtype, c.careunit,
+           c.vs, c.ve, c.valid_period
+    FROM careunit_stays_vt c
+    WHERE c.careunit ILIKE p_careunit_pattern
+      AND (p_subject_id IS NULL OR c.subject_id = p_subject_id)
+      AND (p_window IS NULL OR c.valid_period && p_window)
+    ORDER BY c.subject_id, c.vs;
+$$;
+
+-- 3b. Temporal SELECTION pada prescriptions_vt (pola obat, rute, pasien)
+CREATE OR REPLACE FUNCTION vt_select_prescriptions(
+    p_drug_pattern TEXT DEFAULT '%',
+    p_route        TEXT DEFAULT NULL,
+    p_subject_id   INTEGER DEFAULT NULL
+)
+RETURNS TABLE (
+    rx_id BIGINT, subject_id INTEGER, hadm_id INTEGER, drug VARCHAR(150),
+    dose_val_rx VARCHAR(60), dose_unit_rx VARCHAR(40), route VARCHAR(40),
+    vs TIMESTAMP, ve TIMESTAMP, valid_period TSRANGE
+)
+LANGUAGE sql STABLE AS $$
+    SELECT p.rx_id, p.subject_id, p.hadm_id, p.drug, p.dose_val_rx,
+           p.dose_unit_rx, p.route, p.vs, p.ve, p.valid_period
+    FROM prescriptions_vt p
+    WHERE p.drug ILIKE p_drug_pattern
+      AND (p_route IS NULL OR p.route = p_route)
+      AND (p_subject_id IS NULL OR p.subject_id = p_subject_id)
+    ORDER BY p.subject_id, p.vs, p.drug;
+$$;
+
+-- 4. Temporal UNION stay ICU dari careunit_stays_vt dan icu_stays_vt + coalesce
+CREATE OR REPLACE FUNCTION vt_union_icu_careunits(p_subject_id INTEGER DEFAULT NULL)
+RETURNS TABLE (
+    subject_id INTEGER, careunit VARCHAR(100),
+    vs TIMESTAMP, ve TIMESTAMP, valid_period TSRANGE
+)
+LANGUAGE sql STABLE AS $$
+    WITH r1 AS (
+        SELECT c.subject_id, c.careunit, c.valid_period
+        FROM careunit_stays_vt c
+        WHERE (c.careunit ILIKE '%ICU%' OR c.careunit ILIKE '%Intensive%'
+               OR c.careunit ILIKE '%Stepdown%' OR c.careunit ILIKE '%CCU%')
+          AND (p_subject_id IS NULL OR c.subject_id = p_subject_id)
+    ),
+    r2 AS (
+        SELECT i.subject_id, i.first_careunit AS careunit, i.valid_period
+        FROM icu_stays_vt i
+        WHERE p_subject_id IS NULL OR i.subject_id = p_subject_id
+    ),
+    combined AS (
+        SELECT subject_id, careunit, valid_period FROM r1
+        UNION ALL
+        SELECT subject_id, careunit, valid_period FROM r2
+    ),
+    coalesced AS (
+        SELECT subject_id, careunit, unnest(range_agg(valid_period)) AS valid_period
+        FROM combined
+        GROUP BY subject_id, careunit
+    )
+    SELECT subject_id, careunit, lower(valid_period) AS vs,
+           upper(valid_period) AS ve, valid_period
+    FROM coalesced
+    ORDER BY subject_id, lower(valid_period), careunit;
+$$;
+\end{lstlisting}
+
+\begin{lstlisting}
+-- 5a. Temporal SET DIFFERENCE: masa rawat non-ICU (admissions_vt -^V icu_stays_vt)
+CREATE OR REPLACE FUNCTION vt_diff_admission_minus_icu(
+    p_subject_id INTEGER DEFAULT NULL
+)
+RETURNS TABLE (
+    subject_id INTEGER, hadm_id INTEGER, admission_type VARCHAR(40),
+    vs TIMESTAMP, ve TIMESTAMP, valid_period TSRANGE
+)
+LANGUAGE sql STABLE AS $$
+    WITH icu_per_adm AS (
+        SELECT i.subject_id, i.hadm_id, range_agg(i.valid_period) AS icu_mr
+        FROM icu_stays_vt i
+        WHERE p_subject_id IS NULL OR i.subject_id = p_subject_id
+        GROUP BY i.subject_id, i.hadm_id
+    ),
+    diff_mr AS (
+        -- Operator '-' pada TSMULTIRANGE membelah interval admisi di sekitar ICU
+        SELECT a.subject_id, a.hadm_id, a.admission_type,
+               a.valid_period::TSMULTIRANGE
+               - COALESCE(ic.icu_mr, '{}'::TSMULTIRANGE) AS non_icu_mr
+        FROM admissions_vt a
+        LEFT JOIN icu_per_adm ic
+          ON ic.subject_id = a.subject_id AND ic.hadm_id = a.hadm_id
+        WHERE p_subject_id IS NULL OR a.subject_id = p_subject_id
+    ),
+    unpacked AS (
+        SELECT subject_id, hadm_id, admission_type, unnest(non_icu_mr) AS valid_period
+        FROM diff_mr WHERE NOT isempty(non_icu_mr)
+    )
+    SELECT subject_id, hadm_id, admission_type, lower(valid_period) AS vs,
+           upper(valid_period) AS ve, valid_period
+    FROM unpacked
+    ORDER BY subject_id, hadm_id, lower(valid_period);
+$$;
+
+-- 5b. Temporal SET DIFFERENCE skema kompatibel: careunit_stays_vt -^V icu_stays_vt
+CREATE OR REPLACE FUNCTION vt_diff_careunit_minus_icu(
+    p_subject_id INTEGER DEFAULT NULL
+)
+RETURNS TABLE (
+    subject_id INTEGER, careunit VARCHAR(100),
+    vs TIMESTAMP, ve TIMESTAMP, valid_period TSRANGE
+)
+LANGUAGE sql STABLE AS $$
+    WITH r1 AS (
+        SELECT c.subject_id, c.careunit, range_agg(c.valid_period) AS mr1
+        FROM careunit_stays_vt c
+        WHERE p_subject_id IS NULL OR c.subject_id = p_subject_id
+        GROUP BY c.subject_id, c.careunit
+    ),
+    r2 AS (
+        SELECT i.subject_id, i.first_careunit AS careunit,
+               range_agg(i.valid_period) AS mr2
+        FROM icu_stays_vt i
+        WHERE p_subject_id IS NULL OR i.subject_id = p_subject_id
+        GROUP BY i.subject_id, i.first_careunit
+    ),
+    diff_mr AS (
+        SELECT r1.subject_id, r1.careunit,
+               r1.mr1 - COALESCE(r2.mr2, '{}'::TSMULTIRANGE) AS res_mr
+        FROM r1
+        LEFT JOIN r2 ON r2.subject_id = r1.subject_id AND r2.careunit = r1.careunit
+    ),
+    unpacked AS (
+        SELECT subject_id, careunit, unnest(res_mr) AS valid_period
+        FROM diff_mr WHERE NOT isempty(res_mr)
+    )
+    SELECT subject_id, careunit, lower(valid_period) AS vs,
+           upper(valid_period) AS ve, valid_period
+    FROM unpacked
+    ORDER BY subject_id, lower(valid_period), careunit;
+$$;
+
+-- 6a. Temporal JOIN careunit_stays_vt dan prescriptions_vt (timestamp = irisan)
+CREATE OR REPLACE FUNCTION vt_join_careunit_prescriptions(
+    p_subject_id INTEGER DEFAULT NULL,
+    p_drug_pattern TEXT DEFAULT '%',
+    p_careunit_pattern TEXT DEFAULT '%'
+)
+RETURNS TABLE (
+    subject_id INTEGER, hadm_id INTEGER, careunit VARCHAR(100), drug VARCHAR(150),
+    dose_val_rx VARCHAR(60), dose_unit_rx VARCHAR(40), route VARCHAR(40),
+    vs TIMESTAMP, ve TIMESTAMP, valid_period TSRANGE, allen_rel TEXT
+)
+LANGUAGE sql STABLE AS $$
+    SELECT c.subject_id, COALESCE(c.hadm_id, p.hadm_id) AS hadm_id,
+           c.careunit, p.drug, p.dose_val_rx, p.dose_unit_rx, p.route,
+           lower(c.valid_period * p.valid_period) AS vs,
+           upper(c.valid_period * p.valid_period) AS ve,
+           (c.valid_period * p.valid_period) AS valid_period,
+           allen_relation(c.valid_period, p.valid_period) AS allen_rel
+    FROM careunit_stays_vt c
+    JOIN prescriptions_vt p
+      ON c.subject_id = p.subject_id AND c.valid_period && p.valid_period
+    WHERE (p_subject_id IS NULL OR c.subject_id = p_subject_id)
+      AND p.drug ILIKE p_drug_pattern AND c.careunit ILIKE p_careunit_pattern
+    ORDER BY c.subject_id, lower(c.valid_period * p.valid_period), p.drug;
+$$;
+
+-- 6b. Temporal JOIN admissions_vt dan icu_stays_vt pada (subject_id, hadm_id)
+CREATE OR REPLACE FUNCTION vt_join_admissions_icu(p_subject_id INTEGER DEFAULT NULL)
+RETURNS TABLE (
+    subject_id INTEGER, hadm_id INTEGER, stay_id INTEGER,
+    admission_type VARCHAR(40), first_careunit VARCHAR(100),
+    vs TIMESTAMP, ve TIMESTAMP, valid_period TSRANGE, allen_rel TEXT
+)
+LANGUAGE sql STABLE AS $$
+    SELECT a.subject_id, a.hadm_id, i.stay_id, a.admission_type, i.first_careunit,
+           lower(a.valid_period * i.valid_period) AS vs,
+           upper(a.valid_period * i.valid_period) AS ve,
+           (a.valid_period * i.valid_period) AS valid_period,
+           allen_relation(i.valid_period, a.valid_period) AS allen_rel
+    FROM admissions_vt a
+    JOIN icu_stays_vt i
+      ON a.subject_id = i.subject_id AND a.hadm_id = i.hadm_id
+     AND a.valid_period && i.valid_period
+    WHERE p_subject_id IS NULL OR a.subject_id = p_subject_id
+    ORDER BY a.subject_id, lower(a.valid_period * i.valid_period);
+$$;
+\end{lstlisting}
+
+\begin{lstlisting}
+-- 7a. Temporal TIMESLICE: unit perawatan yang aktif pada instan p_at
+CREATE OR REPLACE FUNCTION vt_timeslice_careunit(
+    p_at TIMESTAMP, p_subject_id INTEGER DEFAULT NULL
+)
+RETURNS TABLE (
+    subject_id INTEGER, hadm_id INTEGER, transfer_id INTEGER,
+    careunit VARCHAR(100), eventtype VARCHAR(20), vs TIMESTAMP, ve TIMESTAMP
+)
+LANGUAGE sql STABLE AS $$
+    SELECT c.subject_id, c.hadm_id, c.transfer_id, c.careunit, c.eventtype, c.vs, c.ve
+    FROM careunit_stays_vt c
+    WHERE c.valid_period @> p_at
+      AND (p_subject_id IS NULL OR c.subject_id = p_subject_id)
+    ORDER BY c.subject_id;
+$$;
+
+-- 7b. Temporal TIMESLICE: resep obat yang aktif pada instan p_at
+CREATE OR REPLACE FUNCTION vt_timeslice_prescriptions(
+    p_at TIMESTAMP, p_subject_id INTEGER DEFAULT NULL
+)
+RETURNS TABLE (
+    subject_id INTEGER, hadm_id INTEGER, drug VARCHAR(150),
+    dose_val_rx VARCHAR(60), dose_unit_rx VARCHAR(40), route VARCHAR(40),
+    vs TIMESTAMP, ve TIMESTAMP
+)
+LANGUAGE sql STABLE AS $$
+    SELECT p.subject_id, p.hadm_id, p.drug, p.dose_val_rx,
+           p.dose_unit_rx, p.route, p.vs, p.ve
+    FROM prescriptions_vt p
+    WHERE p.valid_period @> p_at
+      AND (p_subject_id IS NULL OR p.subject_id = p_subject_id)
+    ORDER BY p.subject_id, p.drug;
+$$;
+
+-- 7c. Temporal TIMESLICE keadaan lengkap pasien (admisi, unit, ICU, obat aktif)
+CREATE OR REPLACE FUNCTION vt_timeslice_patient_state(
+    p_at TIMESTAMP, p_subject_id INTEGER
+)
+RETURNS TABLE (
+    snapshot_time TIMESTAMP, subject_id INTEGER, gender CHAR(1), anchor_age INTEGER,
+    hadm_id INTEGER, admission_type VARCHAR(40), careunit VARCHAR(100),
+    in_icu BOOLEAN, active_drugs TEXT
+)
+LANGUAGE sql STABLE AS $$
+    SELECT p_at AS snapshot_time, pt.subject_id, pt.gender, pt.anchor_age,
+           a.hadm_id, a.admission_type, c.careunit,
+           (i.stay_id IS NOT NULL) AS in_icu,
+           COALESCE((
+               SELECT STRING_AGG(
+                   DISTINCT p.drug || COALESCE(
+                       ' (' || p.dose_val_rx || ' '
+                       || COALESCE(p.dose_unit_rx, '') || ')', ''), ', '
+                   ORDER BY p.drug || COALESCE(
+                       ' (' || p.dose_val_rx || ' '
+                       || COALESCE(p.dose_unit_rx, '') || ')', '')
+               )
+               FROM prescriptions_vt p
+               WHERE p.subject_id = pt.subject_id AND p.valid_period @> p_at
+           ), '(none)') AS active_drugs
+    FROM patients pt
+    LEFT JOIN admissions_vt a
+      ON a.subject_id = pt.subject_id AND a.valid_period @> p_at
+    LEFT JOIN careunit_stays_vt c
+      ON c.subject_id = pt.subject_id AND c.valid_period @> p_at
+    LEFT JOIN icu_stays_vt i
+      ON i.subject_id = pt.subject_id AND i.valid_period @> p_at
+    WHERE pt.subject_id = p_subject_id;
+$$;
+\end{lstlisting}
+
+\subsubsection*{D. Pemuatan Data Sampel CSV (\texttt{sql/02\_load\_data.sql})}
+\begin{lstlisting}
+SET search_path TO clinical_vt, public;
+
+-- Kosongkan tabel sebelum memuat ulang agar eksekusi bersifat idempoten
+TRUNCATE TABLE prescriptions_vt, icu_stays_vt, careunit_stays_vt,
+               admissions_vt, patients RESTART IDENTITY CASCADE;
+
+-- Muat lima berkas CSV hasil ekstraksi dari data/extracted/
+\copy patients (subject_id, gender, anchor_age, anchor_year, anchor_year_group, dod)
+    FROM 'data/extracted/patients.csv' WITH (FORMAT csv, HEADER true, NULL '');
+\copy admissions_vt (hadm_id, subject_id, admission_type, admission_location,
+    discharge_location, insurance, hospital_expire_flag, vs, ve)
+    FROM 'data/extracted/admissions_vt.csv' WITH (FORMAT csv, HEADER true, NULL '');
+\copy careunit_stays_vt (transfer_id, subject_id, hadm_id, eventtype, careunit, vs, ve)
+    FROM 'data/extracted/careunit_stays_vt.csv' WITH (FORMAT csv, HEADER true, NULL '');
+\copy icu_stays_vt (stay_id, subject_id, hadm_id, first_careunit, last_careunit, vs, ve)
+    FROM 'data/extracted/icu_stays_vt.csv' WITH (FORMAT csv, HEADER true, NULL '');
+\copy prescriptions_vt (rx_id, subject_id, hadm_id, pharmacy_id, drug, drug_type,
+    dose_val_rx, dose_unit_rx, route, vs, ve)
+    FROM 'data/extracted/prescriptions_vt.csv' WITH (FORMAT csv, HEADER true, NULL '');
+
+-- Sinkronisasi sekuens rx_id setelah pemuatan nilai ID eksplisit
+SELECT setval(pg_get_serial_sequence('prescriptions_vt', 'rx_id'),
+              COALESCE(MAX(rx_id), 1))
+FROM prescriptions_vt;
+
+-- Verifikasi jumlah baris pada kelima tabel
+SELECT 'patients' AS table_name, COUNT(*) AS row_count FROM patients
+UNION ALL SELECT 'admissions_vt', COUNT(*) FROM admissions_vt
+UNION ALL SELECT 'careunit_stays_vt', COUNT(*) FROM careunit_stays_vt
+UNION ALL SELECT 'icu_stays_vt', COUNT(*) FROM icu_stays_vt
+UNION ALL SELECT 'prescriptions_vt', COUNT(*) FROM prescriptions_vt
+ORDER BY table_name;
+\end{lstlisting}
+
+\newpage
+
+% =============================================================================
+% BAB 3
+% =============================================================================
+\section{Sampel Data}
+
+Data sampel bersih hasil pra-pemrosesan tersimpan pada folder \texttt{data/extracted/} dalam lima
+berkas CSV. Tabel 3.1 hingga Tabel 3.6 menyajikan jumlah baris serta cuplikan lima baris pertama
+dari masing-masing berkas dengan pemilihan kolom utama untuk menjaga keterbacaan. Tanggal pada data
+telah mengalami pergeseran oleh MIMIC-IV sebagaimana dijelaskan pada Subbab 2.1.
+
+\begin{table}[H]
+\caption{Jumlah Baris Data Sampel}
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|X|r|}
+\hline
+\rowcolor{tblhead}
+\thcell{Berkas CSV} & \thcell{Relasi tujuan} & \thcell{Jumlah baris} \\
+\hline
+\texttt{patients.csv} & \texttt{patients} & 100 \\
+\hline
+\rowcolor{tblalt}
+\texttt{admissions\_vt.csv} & \texttt{admissions\_vt} & 275 \\
+\hline
+\texttt{careunit\_stays\_vt.csv} & \texttt{careunit\_stays\_vt} & 915 \\
+\hline
+\rowcolor{tblalt}
+\texttt{icu\_stays\_vt.csv} & \texttt{icu\_stays\_vt} & 140 \\
+\hline
+\texttt{prescriptions\_vt.csv} & \texttt{prescriptions\_vt} & 16.861 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Cuplikan \texttt{patients}}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|l|l|l|X|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{subject\_id}
+  & \thcell{gender}
+  & \thcell{anchor\_age}
+  & \thcell{anchor\_year}
+  & \thcell{anchor\_year\_group}
+  & \thcell{dod} \\
+\hline
+\texttt{10000032}
+  & \texttt{F}
+  & \texttt{52}
+  & \texttt{2180}
+  & \texttt{2014 - 2016}
+  & \texttt{2180-09-09} \\
+\hline
+\rowcolor{tblalt}
+\texttt{10001217}
+  & \texttt{F}
+  & \texttt{55}
+  & \texttt{2157}
+  & \texttt{2011 - 2013}
+  & \texttt{NULL} \\
+\hline
+\texttt{10001725}
+  & \texttt{F}
+  & \texttt{46}
+  & \texttt{2110}
+  & \texttt{2011 - 2013}
+  & \texttt{NULL} \\
+\hline
+\rowcolor{tblalt}
+\texttt{10002428}
+  & \texttt{F}
+  & \texttt{80}
+  & \texttt{2155}
+  & \texttt{2011 - 2013}
+  & \texttt{NULL} \\
+\hline
+\texttt{10002495}
+  & \texttt{M}
+  & \texttt{81}
+  & \texttt{2141}
+  & \texttt{2014 - 2016}
+  & \texttt{NULL} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Cuplikan \texttt{admissions\_vt}}
+\scriptsize
+\begin{tabularx}{\textwidth}{|l|l|p{2.3cm}|X|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{hadm\_id}
+  & \thcell{subject\_id}
+  & \thcell{admission\_type}
+  & \thcell{discharge\_location}
+  & \thcell{vs}
+  & \thcell{ve} \\
+\hline
+\texttt{22595853}
+  & \texttt{10000032}
+  & \texttt{URGENT}
+  & \texttt{HOME}
+  & \texttt{2180-05-06 22:23:00}
+  & \texttt{2180-05-07 17:15:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{22841357}
+  & \texttt{10000032}
+  & \texttt{EW EMER.}
+  & \texttt{HOME}
+  & \texttt{2180-06-26 18:27:00}
+  & \texttt{2180-06-27 18:49:00} \\
+\hline
+\texttt{29079034}
+  & \texttt{10000032}
+  & \texttt{EW EMER.}
+  & \texttt{HOME}
+  & \texttt{2180-07-23 12:35:00}
+  & \texttt{2180-07-25 17:55:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{25742920}
+  & \texttt{10000032}
+  & \texttt{EW EMER.}
+  & \texttt{HOSPICE}
+  & \texttt{2180-08-05 23:44:00}
+  & \texttt{2180-08-07 17:50:00} \\
+\hline
+\texttt{24597018}
+  & \texttt{10001217}
+  & \texttt{EW EMER.}
+  & \texttt{HOME HEALTH CARE}
+  & \texttt{2157-11-18 22:56:00}
+  & \texttt{2157-11-25 18:00:00} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Cuplikan \texttt{careunit\_stays\_vt}}
+\scriptsize
+\begin{tabularx}{\textwidth}{|l|l|l|l|X|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{transfer\_id}
+  & \thcell{subject\_id}
+  & \thcell{hadm\_id}
+  & \thcell{eventtype}
+  & \thcell{careunit}
+  & \thcell{vs}
+  & \thcell{ve} \\
+\hline
+\texttt{33258284}
+  & \texttt{10000032}
+  & \texttt{22595853}
+  & \texttt{ED}
+  & Emergency Department
+  & \texttt{2180-05-06 19:17:00}
+  & \texttt{2180-05-06 23:30:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{35223874}
+  & \texttt{10000032}
+  & \texttt{22595853}
+  & \texttt{admit}
+  & Transplant
+  & \texttt{2180-05-06 23:30:00}
+  & \texttt{2180-05-07 17:21:27} \\
+\hline
+\texttt{38112554}
+  & \texttt{10000032}
+  & \texttt{22841357}
+  & \texttt{ED}
+  & Emergency Department
+  & \texttt{2180-06-26 15:54:00}
+  & \texttt{2180-06-26 21:31:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{34703856}
+  & \texttt{10000032}
+  & \texttt{22841357}
+  & \texttt{admit}
+  & Transplant
+  & \texttt{2180-06-26 21:31:00}
+  & \texttt{2180-06-27 18:49:12} \\
+\hline
+\texttt{32952584}
+  & \texttt{10000032}
+  & \texttt{29079034}
+  & \texttt{ED}
+  & Emergency Department
+  & \texttt{2180-07-22 16:24:00}
+  & \texttt{2180-07-23 05:54:00} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Cuplikan \texttt{icu\_stays\_vt}}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|l|l|X|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{stay\_id}
+  & \thcell{subject\_id}
+  & \thcell{hadm\_id}
+  & \thcell{first\_careunit}
+  & \thcell{vs}
+  & \thcell{ve} \\
+\hline
+\texttt{39553978}
+  & \texttt{10000032}
+  & \texttt{29079034}
+  & Medical Intensive Care Unit (MICU)
+  & \texttt{2180-07-23 14:00:00}
+  & \texttt{2180-07-23 23:50:47} \\
+\hline
+\rowcolor{tblalt}
+\texttt{37067082}
+  & \texttt{10001217}
+  & \texttt{24597018}
+  & Surgical Intensive Care Unit (SICU)
+  & \texttt{2157-11-20 19:18:02}
+  & \texttt{2157-11-21 22:08:00} \\
+\hline
+\texttt{34592300}
+  & \texttt{10001217}
+  & \texttt{27703517}
+  & Surgical Intensive Care Unit (SICU)
+  & \texttt{2157-12-19 15:42:24}
+  & \texttt{2157-12-20 14:27:41} \\
+\hline
+\rowcolor{tblalt}
+\texttt{31205490}
+  & \texttt{10001725}
+  & \texttt{25563031}
+  & Medical/Surgical Intensive Care Unit (MICU/SICU)
+  & \texttt{2110-04-11 15:52:22}
+  & \texttt{2110-04-12 23:59:56} \\
+\hline
+\texttt{33987268}
+  & \texttt{10002428}
+  & \texttt{28662225}
+  & Medical Intensive Care Unit (MICU)
+  & \texttt{2156-04-12 16:24:18}
+  & \texttt{2156-04-17 15:57:08} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Cuplikan \texttt{prescriptions\_vt}}
+\footnotesize
+\begin{tabularx}{\textwidth}{
+    |l|l|l|>{\raggedright\arraybackslash}X|p{1.2cm}|p{1.1cm}|p{2.2cm}|p{2.2cm}|}
+\hline
+\rowcolor{tblhead}
+\thcell{rx\_id}
+  & \thcell{subject\_id}
+  & \thcell{hadm\_id}
+  & \thcell{drug}
+  & \thcell{dosis}
+  & \thcell{rute}
+  & \thcell{vs}
+  & \thcell{ve} \\
+\hline
+\texttt{1}
+  & \texttt{10000032}
+  & \texttt{22595853}
+  & Heparin
+  & \texttt{5000 UNIT}
+  & \texttt{SC}
+  & \texttt{2180-05-07 00:00:00}
+  & \texttt{2180-05-07 22:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{2}
+  & \texttt{10000032}
+  & \texttt{22595853}
+  & Influenza Vaccine Quadrivalent
+  & \texttt{0.5 mL}
+  & \texttt{IM}
+  & \texttt{2180-05-07 00:00:00}
+  & \texttt{2180-05-07 22:00:00} \\
+\hline
+\texttt{3}
+  & \texttt{10000032}
+  & \texttt{22595853}
+  & Sodium Chloride 0.9\% Flush
+  & \texttt{3 mL}
+  & \texttt{IV}
+  & \texttt{2180-05-07 00:00:00}
+  & \texttt{2180-05-07 22:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{4}
+  & \texttt{10000032}
+  & \texttt{22595853}
+  & Acetaminophen
+  & \texttt{500 mg}
+  & \texttt{PO/NG}
+  & \texttt{2180-05-07 01:00:00}
+  & \texttt{2180-05-07 22:00:00} \\
+\hline
+\texttt{5}
+  & \texttt{10000032}
+  & \texttt{22595853}
+  & Albuterol Inhaler
+  & \texttt{2 PUFF}
+  & \texttt{IH}
+  & \texttt{2180-05-07 01:00:00}
+  & \texttt{2180-05-07 22:00:00} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Pasien \textbf{10003400} (perempuan, \texttt{anchor\_age} 72) digunakan sebagai pasien uji pada Bab
+4 karena memiliki riwayat yang kaya: tujuh admisi, beberapa perpindahan unit termasuk Cardiac
+Surgery, tiga masa ICU, dan banyak resep obat bersamaan.
+
+\newpage
+
+% =============================================================================
+% BAB 4
+% =============================================================================
+\section{Contoh Query dan Hasil Eksekusi}
+
+Seluruh query pengujian berada pada \texttt{sql/06\_test\_queries.sql} dan dijalankan pada
+PostgreSQL 17 (skema \texttt{clinical\_vt}, \texttt{search\_path = clinical\_vt, public}). Hasil
+aktual tersimpan pada \texttt{output/test\_results.txt} dan \texttt{output/test\_results.md}.
+Pengujian DML dijalankan di dalam transaksi \texttt{BEGIN; ... ROLLBACK;} agar data sumber tetap
+bersih. Pasien uji utama adalah \texttt{subject\_id = 10003400}. Untuk menjaga keringkasan
+penyajian, sebagian kolom atau baris pada tabel hasil ditampilkan secara selektif dengan jumlah
+baris tercantum pada masing-masing judul tabel, sedangkan beberapa query disajikan secara ringkas
+dengan versi lengkapnya tersimpan pada berkas SQL.
+
+\subsection{Pengujian Allen's 13 Interval Relationships}
+
+\subsubsection{Matriks verifikasi sintetis}
+Tiga belas pasangan interval sintetis dibuat sehingga setiap pasangan mewakili tepat satu relasi
+Allen. Untuk setiap kasus dihitung hasil \texttt{allen\_relation()} dan jumlah predikat yang
+bernilai \texttt{TRUE} (harus tepat 1).
+
+\begin{lstlisting}
+WITH cases (case_name, a, b) AS (
+    VALUES
+        ('1. before', tsrange('2136-11-01 08:00','2136-11-01 10:00','[)'),
+                      tsrange('2136-11-01 12:00','2136-11-01 14:00','[)')),
+        ('3. meets',  tsrange('2136-11-01 08:00','2136-11-01 10:00','[)'),
+                      tsrange('2136-11-01 10:00','2136-11-01 14:00','[)')),
+        ... -- 13 kasus lengkap pada 06_test_queries.sql
+)
+SELECT case_name,
+       allen_relation(a, b) AS detected_relation,
+       ( allen_before(a,b)::int + allen_after(a,b)::int + allen_meets(a,b)::int
+       + allen_met_by(a,b)::int + allen_overlaps(a,b)::int + allen_overlapped_by(a,b)::int
+       + allen_starts(a,b)::int + allen_started_by(a,b)::int + allen_during(a,b)::int
+       + allen_contains(a,b)::int + allen_finishes(a,b)::int + allen_finished_by(a,b)::int
+       + allen_equals(a,b)::int ) AS true_predicate_count
+FROM cases;
+\end{lstlisting}
+
+\begin{table}[H]
+\caption{Hasil Matriks 13 Relasi Allen (13 Baris)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|X|r|}
+\hline
+\rowcolor{tblhead}
+\thcell{case\_name} & \thcell{detected\_relation} & \thcell{true\_predicate\_count} \\
+\hline
+1. before & \texttt{before} & 1 \\
+\hline
+\rowcolor{tblalt}
+2. after & \texttt{after} & 1 \\
+\hline
+3. meets & \texttt{meets} & 1 \\
+\hline
+\rowcolor{tblalt}
+4. met\_by & \texttt{met\_by} & 1 \\
+\hline
+5. overlaps & \texttt{overlaps} & 1 \\
+\hline
+\rowcolor{tblalt}
+6. overlapped\_by & \texttt{overlapped\_by} & 1 \\
+\hline
+7. starts & \texttt{starts} & 1 \\
+\hline
+\rowcolor{tblalt}
+8. started\_by & \texttt{started\_by} & 1 \\
+\hline
+9. during & \texttt{during} & 1 \\
+\hline
+\rowcolor{tblalt}
+10. contains & \texttt{contains} & 1 \\
+\hline
+11. finishes & \texttt{finishes} & 1 \\
+\hline
+\rowcolor{tblalt}
+12. finished\_by & \texttt{finished\_by} & 1 \\
+\hline
+13. equals & \texttt{equals} & 1 \\
+\hline
+\end{tabularx}
+\end{table}
+
+Seluruh 13 kasus terdeteksi tepat dan setiap kasus hanya memenuhi satu predikat
+(\texttt{true\_predicate\_count = 1}). Hal ini membuktikan bahwa 13 predikat bersifat saling lepas
+dan lengkap pada interval setengah-terbuka.
+
+\subsubsection{Penerapan pada data nyata MIMIC-IV}
+\noindent\textbf{(a)} Distribusi relasi Allen antar pasangan resep pasien 10003400 pada admisi
+26467376:
+\begin{lstlisting}
+SELECT allen_relation(p1.valid_period, p2.valid_period) AS allen_rel, COUNT(*) AS pair_count
+FROM prescriptions_vt p1
+JOIN prescriptions_vt p2 ON p1.subject_id = p2.subject_id AND p1.rx_id < p2.rx_id
+WHERE p1.subject_id = 10003400 AND p1.hadm_id = 26467376 AND p2.hadm_id = 26467376
+GROUP BY 1 ORDER BY pair_count DESC;
+\end{lstlisting}
+
+\begin{table}[H]
+\caption{Distribusi Relasi Allen antar Resep (8 Baris)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|r|}
+\hline
+\rowcolor{tblhead}
+\thcell{allen\_rel} & \thcell{pair\_count} \\
+\hline
+\texttt{before} & 245 \\
+\hline
+\rowcolor{tblalt}
+\texttt{contains} & 153 \\
+\hline
+\texttt{finished\_by} & 147 \\
+\hline
+\rowcolor{tblalt}
+\texttt{overlaps} & 87 \\
+\hline
+\texttt{starts} & 14 \\
+\hline
+\rowcolor{tblalt}
+\texttt{equals} & 13 \\
+\hline
+\texttt{started\_by} & 4 \\
+\hline
+\rowcolor{tblalt}
+\texttt{meets} & 3 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{(b)} Transisi unit perawatan berurutan menggunakan \texttt{allen\_meets()} (pasien
+10003400, 10 baris pertama):
+\begin{lstlisting}
+SELECT c1.hadm_id, c1.careunit AS from_unit, c1.ve AS transition_time,
+       c2.careunit AS to_unit, allen_relation(c1.valid_period, c2.valid_period) AS relation
+FROM careunit_stays_vt c1
+JOIN careunit_stays_vt c2
+  ON c1.subject_id = c2.subject_id AND allen_meets(c1.valid_period, c2.valid_period)
+WHERE c1.subject_id = 10003400
+ORDER BY c1.vs LIMIT 10;
+\end{lstlisting}
+
+\begin{table}[H]
+\caption{Transisi Unit Perawatan (10 Baris)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|X|l|X|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{hadm\_id}
+  & \thcell{from\_unit}
+  & \thcell{transition\_time}
+  & \thcell{to\_unit}
+  & \thcell{relation} \\
+\hline
+\texttt{26090619}
+  & Emergency Department
+  & \texttt{2134-06-06 03:44:00}
+  & Med/Surg/Trauma
+  & \texttt{meets} \\
+\hline
+\rowcolor{tblalt}
+\texttt{29483621}
+  & Emergency Department
+  & \texttt{2136-11-04 22:12:00}
+  & Medicine
+  & \texttt{meets} \\
+\hline
+\texttt{29483621} & Medicine & \texttt{2136-11-10 21:15:15} & Medicine & \texttt{meets} \\
+\hline
+\rowcolor{tblalt}
+\texttt{26467376}
+  & Emergency Department
+  & \texttt{2136-12-09 14:45:10}
+  & Medicine
+  & \texttt{meets} \\
+\hline
+\texttt{26467376} & Medicine & \texttt{2136-12-09 17:53:42} & Cardiac Surgery & \texttt{meets} \\
+\hline
+\rowcolor{tblalt}
+\texttt{26467376}
+  & Cardiac Surgery
+  & \texttt{2136-12-11 17:57:35}
+  & Cardiac Surgery
+  & \texttt{meets} \\
+\hline
+\texttt{27296885}
+  & Emergency Department
+  & \texttt{2137-01-01 00:35:00}
+  & Medicine
+  & \texttt{meets} \\
+\hline
+\rowcolor{tblalt}
+\texttt{27296885} & Medicine & \texttt{2137-01-01 19:04:37} & Medicine & \texttt{meets} \\
+\hline
+\texttt{22390287}
+  & Emergency Department
+  & \texttt{2137-02-07 21:44:00}
+  & Hematology/Oncology
+  & \texttt{meets} \\
+\hline
+\rowcolor{tblalt}
+\texttt{22390287}
+  & Hematology/Oncology
+  & \texttt{2137-02-09 21:41:52}
+  & Hematology/Oncology
+  & \texttt{meets} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Baris seperti \texttt{Medicine $\rightarrow$ Medicine} menunjukkan dua tuple berurutan pada unit
+yang sama (event \texttt{admit} lalu \texttt{transfer}); pasangan inilah yang digabung oleh coalesce
+pada subbab 4.2.
+
+\noindent\textbf{(c)} Relasi Allen antara \texttt{careunit\_stays\_vt} dan \texttt{icu\_stays\_vt}
+pada seluruh pasien (pasangan dengan \texttt{hadm\_id} sama):
+\begin{lstlisting}
+SELECT allen_relation(c.valid_period, i.valid_period) AS allen_rel, COUNT(*) AS pair_count
+FROM careunit_stays_vt c JOIN icu_stays_vt i
+  ON c.subject_id = i.subject_id AND c.hadm_id = i.hadm_id
+GROUP BY 1 ORDER BY pair_count DESC;
+\end{lstlisting}
+
+\begin{table}[H]
+\caption{Distribusi Relasi Stay Unit terhadap Stay ICU (8 Baris)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|r|}
+\hline
+\rowcolor{tblhead}
+\thcell{allen\_rel} & \thcell{pair\_count} \\
+\hline
+\texttt{meets} & 127 \\
+\hline
+\rowcolor{tblalt}
+\texttt{met\_by} & 118 \\
+\hline
+\texttt{equals} & 111 \\
+\hline
+\rowcolor{tblalt}
+\texttt{before} & 89 \\
+\hline
+\texttt{after} & 87 \\
+\hline
+\rowcolor{tblalt}
+\texttt{starts} & 29 \\
+\hline
+\texttt{finishes} & 29 \\
+\hline
+\rowcolor{tblalt}
+\texttt{during} & 6 \\
+\hline
+\end{tabularx}
+\end{table}
+
+Pada data nyata terdeteksi delapan relasi pada tiap pengujian di atas. Jika hasil Tabel 4.2, 4.4
+serta join pada subbab 4.3 digabungkan, seluruh 13 relasi Allen muncul secara alami (relasi
+\texttt{overlapped\_by} muncul pada temporal join di subbab 4.3).
+
+\subsection{Pengujian Fungsi Khusus: Coalesce}
+Pengujian coalesce menggunakan data pasien 10003400. Pertama ditampilkan data mentah, kemudian hasil
+\texttt{vt\_coalesce\_careunit\_stays()} berbasis \texttt{range\_agg}.
+
+\begin{lstlisting}
+-- (a) data mentah
+SELECT transfer_id, hadm_id, eventtype, careunit, vs, ve
+FROM careunit_stays_vt WHERE subject_id = 10003400 ORDER BY vs LIMIT 12;
+
+-- (b) hasil coalesce (merged_tuple_count > 1 menandai penggabungan)
+SELECT subject_id, careunit, vs, ve, merged_tuple_count
+FROM vt_coalesce_careunit_stays(10003400) ORDER BY vs LIMIT 12;
+\end{lstlisting}
+
+\begin{table}[H]
+\caption{Data Mentah \texttt{careunit\_stays\_vt} Pasien 10003400 (12 Baris Pertama)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|l|l|X|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{transfer\_id}
+  & \thcell{hadm\_id}
+  & \thcell{eventtype}
+  & \thcell{careunit}
+  & \thcell{vs}
+  & \thcell{ve} \\
+\hline
+\texttt{33347721}
+  & \texttt{26090619}
+  & \texttt{ED}
+  & Emergency Department
+  & \texttt{2134-06-05 21:42:00}
+  & \texttt{2134-06-06 03:44:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{34674153}
+  & \texttt{26090619}
+  & \texttt{admit}
+  & Med/Surg/Trauma
+  & \texttt{2134-06-06 03:44:00}
+  & \texttt{2134-06-07 15:05:14} \\
+\hline
+\texttt{34948767}
+  & \texttt{29483621}
+  & \texttt{ED}
+  & Emergency Department
+  & \texttt{2136-11-04 16:08:00}
+  & \texttt{2136-11-04 22:12:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{37667168}
+  & \texttt{29483621}
+  & \texttt{admit}
+  & Medicine
+  & \texttt{2136-11-04 22:12:00}
+  & \texttt{2136-11-10 21:15:15} \\
+\hline
+\texttt{30642078}
+  & \texttt{29483621}
+  & \texttt{transfer}
+  & Medicine
+  & \texttt{2136-11-10 21:15:15}
+  & \texttt{2136-11-12 17:40:42} \\
+\hline
+\rowcolor{tblalt}
+\texttt{33678912}
+  & \texttt{26467376}
+  & \texttt{ED}
+  & Emergency Department
+  & \texttt{2136-12-09 13:16:00}
+  & \texttt{2136-12-09 14:45:10} \\
+\hline
+\texttt{39257822}
+  & \texttt{26467376}
+  & \texttt{admit}
+  & Medicine
+  & \texttt{2136-12-09 14:45:10}
+  & \texttt{2136-12-09 17:53:42} \\
+\hline
+\rowcolor{tblalt}
+\texttt{37564185}
+  & \texttt{26467376}
+  & \texttt{transfer}
+  & Cardiac Surgery
+  & \texttt{2136-12-09 17:53:42}
+  & \texttt{2136-12-11 17:57:35} \\
+\hline
+\texttt{34331623}
+  & \texttt{26467376}
+  & \texttt{transfer}
+  & Cardiac Surgery
+  & \texttt{2136-12-11 17:57:35}
+  & \texttt{2136-12-15 16:28:54} \\
+\hline
+\rowcolor{tblalt}
+\texttt{36976997}
+  & \texttt{27296885}
+  & \texttt{ED}
+  & Emergency Department
+  & \texttt{2136-12-31 13:41:00}
+  & \texttt{2137-01-01 00:35:00} \\
+\hline
+\texttt{30569566}
+  & \texttt{27296885}
+  & \texttt{admit}
+  & Medicine
+  & \texttt{2137-01-01 00:35:00}
+  & \texttt{2137-01-01 19:04:37} \\
+\hline
+\rowcolor{tblalt}
+\texttt{36793080}
+  & \texttt{27296885}
+  & \texttt{transfer}
+  & Medicine
+  & \texttt{2137-01-01 19:04:37}
+  & \texttt{2137-01-03 17:05:56} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Hasil \texttt{vt\_coalesce\_careunit\_stays(10003400)} (12 Baris Pertama)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|l|l|r|}
+\hline
+\rowcolor{tblhead}
+\thcell{careunit} & \thcell{vs} & \thcell{ve} & \thcell{merged\_tuple\_count} \\
+\hline
+Emergency Department & \texttt{2134-06-05 21:42:00} & \texttt{2134-06-06 03:44:00} & 1 \\
+\hline
+\rowcolor{tblalt}
+Med/Surg/Trauma & \texttt{2134-06-06 03:44:00} & \texttt{2134-06-07 15:05:14} & 1 \\
+\hline
+Emergency Department & \texttt{2136-11-04 16:08:00} & \texttt{2136-11-04 22:12:00} & 1 \\
+\hline
+\rowcolor{tblalt}
+Medicine & \texttt{2136-11-04 22:12:00} & \texttt{2136-11-12 17:40:42} & \textbf{2} \\
+\hline
+Emergency Department & \texttt{2136-12-09 13:16:00} & \texttt{2136-12-09 14:45:10} & 1 \\
+\hline
+\rowcolor{tblalt}
+Medicine & \texttt{2136-12-09 14:45:10} & \texttt{2136-12-09 17:53:42} & 1 \\
+\hline
+Cardiac Surgery & \texttt{2136-12-09 17:53:42} & \texttt{2136-12-15 16:28:54} & \textbf{2} \\
+\hline
+\rowcolor{tblalt}
+Emergency Department & \texttt{2136-12-31 13:41:00} & \texttt{2137-01-01 00:35:00} & 1 \\
+\hline
+Medicine & \texttt{2137-01-01 00:35:00} & \texttt{2137-01-03 17:05:56} & \textbf{2} \\
+\hline
+\rowcolor{tblalt}
+Emergency Department & \texttt{2137-02-07 13:06:00} & \texttt{2137-02-07 21:44:00} & 1 \\
+\hline
+Hematology/Oncology & \texttt{2137-02-07 21:44:00} & \texttt{2137-02-18 19:06:18} & \textbf{3} \\
+\hline
+\rowcolor{tblalt}
+Medicine & \texttt{2137-02-24 14:05:00} & \texttt{2137-02-25 19:43:32} & 1 \\
+\hline
+\end{tabularx}
+\end{table}
+
+Tuple \textit{Medicine} (\texttt{2136-11-04} hingga \texttt{2136-11-10} dan \texttt{2136-11-10}
+hingga \texttt{2136-11-12}) yang bertemu di \texttt{2136-11-10 21:15:15} digabung menjadi satu
+interval kontinu. Hal yang sama terjadi pada \textit{Cardiac Surgery} (2 tuple) dan
+\textit{Hematology/Oncology} (3 tuple menjadi 1).
+
+\noindent\textbf{(c)} Uji ekivalensi antara coalesce berbasis \texttt{range\_agg} dan coalesce
+berbasis window function pada seluruh tabel:
+\begin{lstlisting}
+SELECT COUNT(*) AS diff_rows FROM (
+    (SELECT subject_id, careunit, vs, ve FROM vt_coalesce_careunit_stays(NULL)
+     EXCEPT
+     SELECT subject_id, careunit, vs, ve FROM vt_coalesce_careunit_stays_sql(NULL))
+    UNION ALL
+    (SELECT subject_id, careunit, vs, ve FROM vt_coalesce_careunit_stays_sql(NULL)
+     EXCEPT
+     SELECT subject_id, careunit, vs, ve FROM vt_coalesce_careunit_stays(NULL))
+) diffs;
+\end{lstlisting}
+
+\begin{table}[H]
+\caption{Hasil Uji Ekivalensi (1 Baris)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\rowcolor{tblhead}
+\thcell{diff\_rows} \\
+\hline
+0 \\
+\hline
+\end{tabularx}
+\end{table}
+
+Hasil \texttt{diff\_rows = 0} menunjukkan kedua implementasi menghasilkan himpunan interval yang
+identik pada seluruh tabel \texttt{careunit\_stays\_vt}.
+
+\noindent\textbf{(d)} Coalesce resep obat Furosemide pasien 10003400
+(\texttt{vt\_coalesce\_prescriptions(10003400, 'Furosemide')}, 10 baris pertama):
+
+\begin{table}[H]
+\caption{Hasil Coalesce Resep Furosemide}
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|l|l|r|}
+\hline
+\rowcolor{tblhead}
+\thcell{drug} & \thcell{vs} & \thcell{ve} & \thcell{merged\_tuple\_count} \\
+\hline
+Furosemide & \texttt{2134-06-06 10:00:00} & \texttt{2134-06-07 19:00:00} & 1 \\
+\hline
+\rowcolor{tblalt}
+Furosemide & \texttt{2136-11-10 18:00:00} & \texttt{2136-11-12 22:00:00} & 1 \\
+\hline
+Furosemide & \texttt{2137-01-01 02:00:00} & \texttt{2137-01-01 07:00:00} & 1 \\
+\hline
+\rowcolor{tblalt}
+Furosemide & \texttt{2137-01-01 12:00:00} & \texttt{2137-01-03 21:00:00} & 1 \\
+\hline
+Furosemide & \texttt{2137-02-08 01:00:00} & \texttt{2137-02-17 10:00:00} & \textbf{2} \\
+\hline
+\rowcolor{tblalt}
+Furosemide & \texttt{2137-02-28 11:00:00} & \texttt{2137-03-03 15:00:00} & \textbf{5} \\
+\hline
+Furosemide & \texttt{2137-03-04 12:00:00} & \texttt{2137-03-05 11:00:00} & 1 \\
+\hline
+\rowcolor{tblalt}
+Furosemide & \texttt{2137-03-05 14:00:00} & \texttt{2137-03-06 11:00:00} & 1 \\
+\hline
+Furosemide & \texttt{2137-03-09 03:00:00} & \texttt{2137-03-10 04:00:00} & \textbf{2} \\
+\hline
+\rowcolor{tblalt}
+Furosemide & \texttt{2137-03-10 13:00:00} & \texttt{2137-03-10 21:00:00} & 1 \\
+\hline
+\end{tabularx}
+\end{table}
+
+Lima resep Furosemide yang saling bertumpuk pada akhir Februari 2137 dirangkum menjadi satu periode
+pengobatan kontinu \texttt{2137-02-28 11:00} hingga \texttt{2137-03-03 15:00}.
+
+\subsection{Pengujian Temporal Projection, Selection, Union, Set Difference, Join, dan Timeslice}
+
+\subsubsection{Temporal projection dan selection}
+\begin{lstlisting}
+-- Projection ke (subject_id, careunit) dengan coalesce timestamp
+SELECT subject_id, careunit, vs, ve FROM vt_project_careunit(10003400) ORDER BY vs LIMIT 10;
+
+-- Selection: unit perawatan Cardiac
+SELECT transfer_id, hadm_id, eventtype, careunit, vs, ve
+FROM vt_select_careunit('%Cardiac%', 10003400);
+
+-- Selection: resep Furosemide IV
+SELECT rx_id, hadm_id, drug, dose_val_rx, dose_unit_rx, route, vs, ve
+FROM vt_select_prescriptions('Furosemide', 'IV', 10003400) LIMIT 8;
+\end{lstlisting}
+
+Hasil projection identik dengan hasil coalesce pada Tabel 4.6 (sepuluh baris pertama), karena
+projection ke \texttt{(subject\_id, careunit)} membuang atribut lain lalu menggabungkan tuple
+\textit{value-equivalent}; kolom \texttt{transfer\_id}, \texttt{hadm\_id}, dan \texttt{eventtype}
+tidak lagi muncul sehingga tuple \textit{Medicine} yang bertemu dapat menyatu.
+
+\begin{table}[H]
+\caption{Temporal Selection \texttt{vt\_select\_careunit('\%Cardiac\%', 10003400)} (2 Baris)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|l|l|X|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{transfer\_id}
+  & \thcell{hadm\_id}
+  & \thcell{eventtype}
+  & \thcell{careunit}
+  & \thcell{vs}
+  & \thcell{ve} \\
+\hline
+\texttt{37564185}
+  & \texttt{26467376}
+  & \texttt{transfer}
+  & Cardiac Surgery
+  & \texttt{2136-12-09 17:53:42}
+  & \texttt{2136-12-11 17:57:35} \\
+\hline
+\rowcolor{tblalt}
+\texttt{34331623}
+  & \texttt{26467376}
+  & \texttt{transfer}
+  & Cardiac Surgery
+  & \texttt{2136-12-11 17:57:35}
+  & \texttt{2136-12-15 16:28:54} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Temporal Selection \texttt{vt\_select\_prescriptions('Furosemide', 'IV', 10003400)} (8
+    Baris)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|l|l|l|X|X|}
+\hline
+\rowcolor{tblhead}
+\thcell{rx\_id} & \thcell{hadm\_id} & \thcell{dosis} & \thcell{rute} & \thcell{vs} & \thcell{ve} \\
+\hline
+\texttt{941}
+  & \texttt{22390287}
+  & \texttt{20 mg}
+  & \texttt{IV}
+  & \texttt{2137-02-08 02:00:00}
+  & \texttt{2137-02-09 01:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{1082}
+  & \texttt{20214994}
+  & \texttt{20 mg}
+  & \texttt{IV}
+  & \texttt{2137-02-28 11:00:00}
+  & \texttt{2137-03-01 10:00:00} \\
+\hline
+\texttt{1084}
+  & \texttt{20214994}
+  & \texttt{20 mg}
+  & \texttt{IV}
+  & \texttt{2137-02-28 19:00:00}
+  & \texttt{2137-03-01 18:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{1095}
+  & \texttt{20214994}
+  & \texttt{20 mg}
+  & \texttt{IV}
+  & \texttt{2137-03-01 13:00:00}
+  & \texttt{2137-03-02 12:00:00} \\
+\hline
+\texttt{1102}
+  & \texttt{20214994}
+  & \texttt{20 mg}
+  & \texttt{IV}
+  & \texttt{2137-03-02 12:00:00}
+  & \texttt{2137-03-03 11:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{1111}
+  & \texttt{20214994}
+  & \texttt{20 mg}
+  & \texttt{IV}
+  & \texttt{2137-03-02 20:00:00}
+  & \texttt{2137-03-03 15:00:00} \\
+\hline
+\texttt{1123}
+  & \texttt{20214994}
+  & \texttt{20 mg}
+  & \texttt{IV}
+  & \texttt{2137-03-04 12:00:00}
+  & \texttt{2137-03-05 11:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{1134}
+  & \texttt{20214994}
+  & \texttt{20 mg}
+  & \texttt{IV}
+  & \texttt{2137-03-05 14:00:00}
+  & \texttt{2137-03-06 11:00:00} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Temporal union}
+\begin{lstlisting}
+SELECT subject_id, careunit, vs, ve FROM vt_union_icu_careunits(10003400);
+\end{lstlisting}
+
+\begin{table}[H]
+\caption{Temporal Union Stay ICU pada \texttt{careunit\_stays\_vt} dan \texttt{icu\_stays\_vt} (4
+    Baris)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{careunit} & \thcell{vs} & \thcell{ve} \\
+\hline
+Medical/Surgical Intensive Care Unit (MICU/SICU)
+  & \texttt{2137-02-25 23:37:19}
+  & \texttt{2137-03-10 21:29:36} \\
+\hline
+\rowcolor{tblalt}
+Medical/Surgical Intensive Care Unit (MICU/SICU)
+  & \texttt{2137-08-10 19:54:51}
+  & \texttt{2137-08-13 17:54:54} \\
+\hline
+Coronary Care Unit (CCU) & \texttt{2137-08-17 17:36:37} & \texttt{2137-09-02 19:17:11} \\
+\hline
+\rowcolor{tblalt}
+Medical Intensive Care Unit (MICU) & \texttt{2137-08-18 20:54:06} & \texttt{2137-09-02 19:17:11} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Stay ICU yang tercatat di kedua relasi digabung menjadi satu interval. Interval CCU dan MICU pada
+Agustus 2137 tetap terpisah walaupun saling bertumpuk karena nilai atribut \texttt{careunit}
+keduanya berbeda (tidak \textit{value-equivalent}).
+
+\subsubsection{Temporal set difference}
+\begin{lstlisting}
+SELECT subject_id, hadm_id, admission_type, vs, ve
+FROM vt_diff_admission_minus_icu(10003400) ORDER BY vs;
+\end{lstlisting}
+
+\begin{table}[H]
+\caption{\texttt{admissions\_vt} $-^V$ \texttt{icu\_stays\_vt} untuk Pasien 10003400 (9 Baris)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|l|X|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{hadm\_id} & \thcell{tipe admisi} & \thcell{keterangan} & \thcell{vs} & \thcell{ve} \\
+\hline
+\texttt{26090619}
+  & EW EMER.
+  & tanpa ICU
+  & \texttt{2134-06-06 02:25:00}
+  & \texttt{2134-06-07 15:05:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{29483621}
+  & EW EMER.
+  & tanpa ICU
+  & \texttt{2136-11-04 20:43:00}
+  & \texttt{2136-11-12 17:40:00} \\
+\hline
+\texttt{26467376}
+  & EW EMER.
+  & tanpa ICU
+  & \texttt{2136-12-09 14:44:00}
+  & \texttt{2136-12-15 16:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{27296885}
+  & EW EMER.
+  & tanpa ICU
+  & \texttt{2136-12-31 21:40:00}
+  & \texttt{2137-01-03 17:05:00} \\
+\hline
+\texttt{22390287}
+  & EW EMER.
+  & tanpa ICU
+  & \texttt{2137-02-07 19:42:00}
+  & \texttt{2137-02-18 18:30:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{20214994}
+  & URGENT
+  & \textbf{fragmen 1 dari 2}
+  & \texttt{2137-02-24 10:00:00}
+  & \texttt{2137-02-25 23:37:19} \\
+\hline
+\texttt{20214994}
+  & URGENT
+  & \textbf{fragmen 2 dari 2}
+  & \texttt{2137-03-10 21:29:36}
+  & \texttt{2137-03-19 15:45:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{23559586}
+  & URGENT
+  & \textbf{fragmen 1 dari 2}
+  & \texttt{2137-08-04 00:07:00}
+  & \texttt{2137-08-10 19:54:51} \\
+\hline
+\texttt{23559586}
+  & URGENT
+  & \textbf{fragmen 2 dari 2}
+  & \texttt{2137-08-13 17:54:54}
+  & \texttt{2137-08-17 17:36:37} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Kolom \textit{keterangan} pada Tabel 4.12 ditambahkan semata-mata untuk memperjelas fragmen hasil
+dan bukan merupakan kolom keluaran fungsi. Admisi 20214994 dan 23559586 terbelah secara otomatis
+karena masa ICU berada di tengah masa rawat. Gambar 4.1 mengilustrasikan kasus admisi 23559586,
+yaitu satu admisi dengan dua stay ICU yang menghasilkan dua fragmen non-ICU.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.35cm, y=0.75cm]
+    % Skala: 04 Aug 00:00 = 0, 01 Sep = 28, 02 Sep 19:17 = 29.8
+    % Admissions: [0.00, 29.71]
+    % ICU 1: [6.83, 9.75] (Aug 10 19:54 -> Aug 13 17:54)
+    % ICU 2: [13.73, 29.80] (Aug 17 17:36 -> Sep 02 19:17)
+    % Diff 1: [0.00, 6.83]
+    % Diff 2: [9.75, 13.73]
+    \draw (0,0) rectangle (30.8, 3.6);
+    \foreach \x/\lbl in {1/05 Aug, 5/09 Aug, 9/13 Aug, 13/17 Aug, 17/21 Aug, 21/25 Aug, 25/29 Aug,
+    28/01 Sep} {
+        \draw (\x, 0) -- (\x, -0.15) node[below, font=\scriptsize] {\lbl};
+    }
+    \node[left, font=\scriptsize] at (-0.2, 2.9) {r1};
+    \node[left, font=\scriptsize] at (-0.2, 1.8) {r2};
+    \node[left, font=\scriptsize] at (-0.2, 0.7) {r1 $-^V$ r2};
+
+    % r1
+    \fill[navy] (0.5, 2.55) rectangle (29.71, 3.25);
+    % r2
+    \fill[icuorange] (7.1, 1.45) rectangle (10.0, 2.15);
+    \fill[icuorange] (14.0, 1.45) rectangle (30.1, 2.15);
+    % r1 - r2
+    \fill[diffgreen] (0.5, 0.35) rectangle (7.1, 1.05);
+    \fill[diffgreen] (10.0, 0.35) rectangle (14.0, 1.05);
+
+    % Legend
+    \fill[navy] (0.5, -1.25) rectangle (1.6, -1.0);
+    \node[right, font=\scriptsize] at (1.7, -1.12) {\texttt{admissions\_vt} (\texttt{hadm\_id}
+    23559586)};
+    \fill[icuorange] (0.5, -1.75) rectangle (1.6, -1.5);
+    \node[right, font=\scriptsize] at (1.7, -1.62) {\texttt{icu\_stays\_vt}};
+    \fill[diffgreen] (16.5, -1.25) rectangle (17.6, -1.0);
+    \node[right, font=\scriptsize] at (17.7, -1.12) {hasil \texttt{admissions} $-^V$
+    \texttt{icu\_stays}};
+\end{tikzpicture}
+\caption{Ilustrasi Set Difference pada Admisi 23559586}
+\end{figure}
+
+\begin{lstlisting}
+SELECT subject_id, careunit, vs, ve FROM vt_diff_careunit_minus_icu(10003400)
+WHERE careunit ILIKE '%ICU%' OR careunit ILIKE '%CCU%' ORDER BY vs;
+\end{lstlisting}
+
+\begin{table}[H]
+\caption{\texttt{careunit\_stays\_vt} $-^V$ \texttt{icu\_stays\_vt} untuk Unit ICU (1 Baris)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{careunit} & \thcell{vs} & \thcell{ve} \\
+\hline
+Medical Intensive Care Unit (MICU) & \texttt{2137-08-18 20:54:06} & \texttt{2137-09-02 19:17:11} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Selisih pada skema yang kompatibel dihitung per nilai \texttt{(subject\_id, careunit)}. Stay MICU
+tidak berkurang sama sekali karena \texttt{icu\_stays\_vt} pasien ini tidak memiliki tuple dengan
+\texttt{first\_careunit = 'Medical Intensive Care Unit (MICU)'} (stay ICU pada periode tersebut
+tercatat dengan \texttt{first\_careunit} CCU). Ini menegaskan bahwa operasi set difference temporal
+bekerja pada tuple yang \textit{value-equivalent}.
+
+\subsubsection{Temporal join}
+\begin{lstlisting}
+-- (a) careunit_stays_vt |><|V prescriptions_vt (Furosemide, 12 baris pertama)
+SELECT subject_id, hadm_id, careunit, drug, dose_val_rx, dose_unit_rx, vs, ve, allen_rel
+FROM vt_join_careunit_prescriptions(10003400, 'Furosemide', '%') ORDER BY vs LIMIT 12;
+
+-- (b) admissions_vt |><|V icu_stays_vt
+SELECT subject_id, hadm_id, stay_id, admission_type, first_careunit, vs, ve, allen_rel
+FROM vt_join_admissions_icu(10003400);
+\end{lstlisting}
+
+\begin{table}[H]
+\caption{Temporal Join Stay Unit dan Resep Furosemide (12 Baris Pertama; \texttt{vs}/\texttt{ve} =
+    Irisan Interval)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|l|l|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{hadm\_id}
+  & \thcell{careunit}
+  & \thcell{dosis}
+  & \thcell{vs}
+  & \thcell{ve}
+  & \thcell{allen\_rel} \\
+\hline
+\texttt{26090619}
+  & Med/Surg/Trauma
+  & \texttt{40 mg}
+  & \texttt{2134-06-06 10:00:00}
+  & \texttt{2134-06-07 15:05:14}
+  & \texttt{overlaps} \\
+\hline
+\rowcolor{tblalt}
+\texttt{29483621}
+  & Medicine
+  & \texttt{80 mg}
+  & \texttt{2136-11-10 18:00:00}
+  & \texttt{2136-11-10 21:15:15}
+  & \texttt{overlaps} \\
+\hline
+\texttt{29483621}
+  & Medicine
+  & \texttt{80 mg}
+  & \texttt{2136-11-10 21:15:15}
+  & \texttt{2136-11-12 17:40:42}
+  & \texttt{during} \\
+\hline
+\rowcolor{tblalt}
+\texttt{27296885}
+  & Medicine
+  & \texttt{40 mg}
+  & \texttt{2137-01-01 02:00:00}
+  & \texttt{2137-01-01 07:00:00}
+  & \texttt{contains} \\
+\hline
+\texttt{27296885}
+  & Medicine
+  & \texttt{40 mg}
+  & \texttt{2137-01-01 12:00:00}
+  & \texttt{2137-01-01 19:04:37}
+  & \texttt{overlaps} \\
+\hline
+\rowcolor{tblalt}
+\texttt{27296885}
+  & Medicine
+  & \texttt{40 mg}
+  & \texttt{2137-01-01 19:04:37}
+  & \texttt{2137-01-03 17:05:56}
+  & \texttt{during} \\
+\hline
+\texttt{22390287}
+  & Hematology/Oncology
+  & \texttt{20 mg}
+  & \texttt{2137-02-08 01:00:00}
+  & \texttt{2137-02-09 21:41:52}
+  & \texttt{overlaps} \\
+\hline
+\rowcolor{tblalt}
+\texttt{22390287}
+  & Hematology/Oncology
+  & \texttt{20 mg}
+  & \texttt{2137-02-08 02:00:00}
+  & \texttt{2137-02-09 01:00:00}
+  & \texttt{contains} \\
+\hline
+\texttt{22390287}
+  & Hematology/Oncology
+  & \texttt{20 mg}
+  & \texttt{2137-02-09 21:41:52}
+  & \texttt{2137-02-10 22:03:22}
+  & \texttt{during} \\
+\hline
+\rowcolor{tblalt}
+\texttt{22390287}
+  & Hematology/Oncology
+  & \texttt{20 mg}
+  & \texttt{2137-02-10 22:03:22}
+  & \texttt{2137-02-17 10:00:00}
+  & \texttt{overlapped\_by} \\
+\hline
+\texttt{20214994}
+  & Medical/Surgical ICU (MICU/SICU)
+  & \texttt{20 mg}
+  & \texttt{2137-02-28 11:00:00}
+  & \texttt{2137-03-01 10:00:00}
+  & \texttt{contains} \\
+\hline
+\rowcolor{tblalt}
+\texttt{20214994}
+  & Medical/Surgical ICU (MICU/SICU)
+  & \texttt{20 mg}
+  & \texttt{2137-02-28 19:00:00}
+  & \texttt{2137-03-01 18:00:00}
+  & \texttt{contains} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Kolom \texttt{drug} (selalu Furosemide) dan \texttt{dose\_unit\_rx} tidak ditampilkan; nama unit ICU
+dipersingkat. Hasil join berupa irisan interval stay dan resep, sehingga satu resep yang melintasi
+dua unit menghasilkan dua baris dengan interval berbeda (mis. resep 80 mg pada admisi 29483621).
+
+\begin{table}[H]
+\caption{Temporal Join \texttt{admissions\_vt} dan \texttt{icu\_stays\_vt} (3 Baris)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|l|X|l|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{hadm\_id}
+  & \thcell{stay\_id}
+  & \thcell{first\_careunit}
+  & \thcell{vs}
+  & \thcell{ve}
+  & \thcell{allen\_rel} \\
+\hline
+\texttt{20214994}
+  & \texttt{32128372}
+  & MICU/SICU
+  & \texttt{2137-02-25 23:37:19}
+  & \texttt{2137-03-10 21:29:36}
+  & \texttt{during} \\
+\hline
+\rowcolor{tblalt}
+\texttt{23559586}
+  & \texttt{34577403}
+  & MICU/SICU
+  & \texttt{2137-08-10 19:54:51}
+  & \texttt{2137-08-13 17:54:54}
+  & \texttt{during} \\
+\hline
+\texttt{23559586}
+  & \texttt{38383343}
+  & CCU
+  & \texttt{2137-08-17 17:36:37}
+  & \texttt{2137-09-02 17:05:00}
+  & \texttt{overlapped\_by} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Relasi pada kolom \texttt{allen\_rel} dihitung sebagai
+\texttt{allen\_relation(interval ICU, interval admisi)}. Stay CCU berstatus \texttt{overlapped\_by}
+karena ICU baru berakhir setelah admisi dipulangkan; hasil join dipotong di
+\texttt{2137-09-02 17:05:00}, yaitu akhir admisi.
+
+\subsubsection{Temporal timeslice}
+\begin{lstlisting}
+SELECT * FROM vt_timeslice_patient_state('2136-12-10 12:00:00'::TIMESTAMP, 10003400);
+
+SELECT subject_id, hadm_id, drug, dose_val_rx, dose_unit_rx, route, vs, ve
+FROM vt_timeslice_prescriptions('2136-12-10 12:00:00'::TIMESTAMP, 10003400) LIMIT 10;
+\end{lstlisting}
+
+\begin{table}[H]
+\caption{Keadaan Lengkap Pasien 10003400 pada \texttt{2136-12-10 12:00:00}}
+\footnotesize
+\begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+\hline
+\rowcolor{tblhead}
+\thcell{Atribut} & \thcell{Nilai} \\
+\hline
+\texttt{snapshot\_time} & \texttt{2136-12-10 12:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{subject\_id / gender / anchor\_age} & \texttt{10003400 / F / 72} \\
+\hline
+\texttt{hadm\_id / admission\_type} & \texttt{26467376 / EW EMER.} \\
+\hline
+\rowcolor{tblalt}
+\texttt{careunit} & Cardiac Surgery \\
+\hline
+\texttt{in\_icu} & \texttt{false} \\
+\hline
+\rowcolor{tblalt}
+\texttt{active\_drugs} (17 obat aktif)
+  & 0.9\% Sodium Chloride (Mini Bag Plus) (100 mL), CeftriaXONE (1 gm), Diltiazem (30 mg), Docusate
+    Sodium (100 mg), Heparin Flush (10 units/ml) (5 mL), Heparin Flush (100 units/ml) (5 mL),
+    Metoprolol Tartrate (50 mg), OxycoDONE (Immediate Release) (10 mg), Polyethylene Glycol (17 g),
+    Potassium Chloride (40 mEq), Potassium Chloride (60 mEq), Senna (8.6 mg), Sodium Chloride 0.9\%
+    Flush (10 mL), Sodium Chloride 0.9\% Flush (3 mL), SW (400 mL), Tucks Hemorrhoidal Oint 1\% (1
+    Appl), Vitamin D (1000 UNIT) \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Resep Aktif pada \texttt{2136-12-10 12:00:00} (10 Baris Pertama)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|l|l|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{drug} & \thcell{dosis} & \thcell{rute} & \thcell{vs} & \thcell{ve} \\
+\hline
+0.9\% Sodium Chloride (Mini Bag Plus)
+  & \texttt{100 mL}
+  & \texttt{IV}
+  & \texttt{2136-12-10 02:00:00}
+  & \texttt{2136-12-13 15:00:00} \\
+\hline
+\rowcolor{tblalt}
+CeftriaXONE
+  & \texttt{1 gm}
+  & \texttt{IV}
+  & \texttt{2136-12-10 02:00:00}
+  & \texttt{2136-12-13 15:00:00} \\
+\hline
+Diltiazem
+  & \texttt{30 mg}
+  & \texttt{PO/NG}
+  & \texttt{2136-12-09 20:00:00}
+  & \texttt{2136-12-12 08:00:00} \\
+\hline
+\rowcolor{tblalt}
+Docusate Sodium
+  & \texttt{100 mg}
+  & \texttt{PO/NG}
+  & \texttt{2136-12-09 21:00:00}
+  & \texttt{2136-12-11 15:00:00} \\
+\hline
+Heparin Flush (10 units/ml)
+  & \texttt{5 mL}
+  & \texttt{IV}
+  & \texttt{2136-12-10 08:00:00}
+  & \texttt{2136-12-15 20:00:00} \\
+\hline
+\rowcolor{tblalt}
+Heparin Flush (100 units/ml)
+  & \texttt{5 mL}
+  & \texttt{IV}
+  & \texttt{2136-12-09 22:00:00}
+  & \texttt{2136-12-15 20:00:00} \\
+\hline
+Metoprolol Tartrate
+  & \texttt{50 mg}
+  & \texttt{PO/NG}
+  & \texttt{2136-12-09 20:00:00}
+  & \texttt{2136-12-12 15:00:00} \\
+\hline
+\rowcolor{tblalt}
+OxycoDONE (Immediate Release)
+  & \texttt{10 mg}
+  & \texttt{PO/NG}
+  & \texttt{2136-12-09 22:00:00}
+  & \texttt{2136-12-11 15:00:00} \\
+\hline
+Polyethylene Glycol
+  & \texttt{17 g}
+  & \texttt{PO/NG}
+  & \texttt{2136-12-09 21:00:00}
+  & \texttt{2136-12-11 15:00:00} \\
+\hline
+\rowcolor{tblalt}
+Potassium Chloride
+  & \texttt{60 mEq}
+  & \texttt{PO}
+  & \texttt{2136-12-10 08:00:00}
+  & \texttt{2136-12-11 15:00:00} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Satu fungsi \texttt{vt\_timeslice\_patient\_state()} menghimpun keadaan pasien pada satu instan:
+admisi, unit perawatan, status ICU, dan seluruh obat yang intervalnya memuat instan tersebut
+(\texttt{valid\_period @> p\_at}).
+
+\subsection{Pengujian Valid-Time DML (Insert, Sequenced Update, Sequenced Delete)}
+Pengujian DML dijalankan dalam satu transaksi yang diakhiri \texttt{ROLLBACK}. Skenario pengujian
+menggunakan admisi 26090619 pasien 10003400, yang awalnya memiliki dua stay (Tabel 4.18).
+
+\begin{lstlisting}
+BEGIN;
+-- (b) Insert dengan coalesce_adjacent = TRUE: memperpanjang Med/Surg/Trauma
+SELECT * FROM vt_insert_careunit_stay(10003400, 26090619, 'transfer', 'Med/Surg/Trauma',
+    '2134-06-07 15:05:14', '2134-06-08 10:00:00', TRUE);
+
+-- (c) Sequenced update: Observation Unit hanya pada [2134-06-06 12:00, 2134-06-07 08:00)
+SELECT * FROM vt_update_careunit_stay(10003400, 'Observation Unit', 'transfer',
+    '2134-06-06 12:00:00', '2134-06-07 08:00:00');
+
+-- (d) Sequenced delete: hapus [2134-06-07 18:00, 2134-06-08 02:00)
+SELECT * FROM vt_delete_careunit_stay(10003400,
+    '2134-06-07 18:00:00', '2134-06-08 02:00:00');
+
+-- (f) DML resep: insert, update dosis pada sub-interval, delete pada sub-interval
+SELECT * FROM vt_insert_prescription(10003400, 26090619, 99990001, 'Test-Heparin', 'MAIN',
+    '5000', 'UNIT', 'SC', '2134-06-06 08:00:00', '2134-06-07 08:00:00');
+SELECT * FROM vt_update_prescription_dose(10003400, 'Test-Heparin', '7500', 'UNIT',
+    '2134-06-06 14:00:00', '2134-06-06 20:00:00');
+SELECT * FROM vt_delete_prescription(10003400, 'Test-Heparin',
+    '2134-06-06 16:00:00', '2134-06-07 00:00:00');
+ROLLBACK;
+\end{lstlisting}
+
+\begin{table}[H]
+\caption{(a) Kondisi Awal \texttt{careunit\_stays\_vt} Admisi 26090619}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|l|X|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{transfer\_id} & \thcell{eventtype} & \thcell{careunit} & \thcell{vs} & \thcell{ve} \\
+\hline
+\texttt{33347721}
+  & \texttt{ED}
+  & Emergency Department
+  & \texttt{2134-06-05 21:42:00}
+  & \texttt{2134-06-06 03:44:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{34674153}
+  & \texttt{admit}
+  & Med/Surg/Trauma
+  & \texttt{2134-06-06 03:44:00}
+  & \texttt{2134-06-07 15:05:14} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{(b) Hasil Insert dengan \texttt{p\_coalesce\_adjacent := TRUE}}
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|l|l|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{action} & \thcell{transfer\_id} & \thcell{careunit} & \thcell{vs} & \thcell{ve} \\
+\hline
+\texttt{INSERTED\_COALESCED}
+  & \texttt{40000001}
+  & Med/Surg/Trauma
+  & \texttt{2134-06-06 03:44:00}
+  & \texttt{2134-06-08 10:00:00} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Stay baru \texttt{[2134-06-07 15:05:14, 2134-06-08 10:00:00)} bertemu dengan stay
+\texttt{Med/Surg/Trauma} yang ada, sehingga keduanya digabung menjadi satu tuple
+\texttt{[2134-06-06 03:44:00, 2134-06-08 10:00:00)} dengan \texttt{transfer\_id} baru.
+
+\begin{table}[H]
+\caption{(c) Hasil Sequenced Update menjadi Observation Unit}
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|l|l|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{segment\_role} & \thcell{transfer\_id} & \thcell{careunit} & \thcell{vs} & \thcell{ve} \\
+\hline
+\texttt{PRESERVED\_PREFIX}
+  & \texttt{40000001}
+  & Med/Surg/Trauma
+  & \texttt{2134-06-06 03:44:00}
+  & \texttt{2134-06-06 12:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{UPDATED\_SLICE}
+  & \texttt{40000002}
+  & Observation Unit
+  & \texttt{2134-06-06 12:00:00}
+  & \texttt{2134-06-07 08:00:00} \\
+\hline
+\texttt{PRESERVED\_SUFFIX}
+  & \texttt{40000003}
+  & Med/Surg/Trauma
+  & \texttt{2134-06-07 08:00:00}
+  & \texttt{2134-06-08 10:00:00} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{(d) Hasil Sequenced Delete}
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|l|l|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{action} & \thcell{transfer\_id} & \thcell{careunit} & \thcell{vs} & \thcell{ve} \\
+\hline
+\texttt{SPLIT\_LEFT\_RETAINED}
+  & \texttt{40000003}
+  & Med/Surg/Trauma
+  & \texttt{2134-06-07 08:00:00}
+  & \texttt{2134-06-07 18:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{SPLIT\_RIGHT\_RETAINED}
+  & \texttt{40000004}
+  & Med/Surg/Trauma
+  & \texttt{2134-06-08 02:00:00}
+  & \texttt{2134-06-08 10:00:00} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{(e) Keadaan Akhir \texttt{careunit\_stays\_vt} Admisi 26090619 setelah Insert, Update, dan
+    Delete}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|l|X|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{transfer\_id} & \thcell{eventtype} & \thcell{careunit} & \thcell{vs} & \thcell{ve} \\
+\hline
+\texttt{33347721}
+  & \texttt{ED}
+  & Emergency Department
+  & \texttt{2134-06-05 21:42:00}
+  & \texttt{2134-06-06 03:44:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{40000001}
+  & \texttt{transfer}
+  & Med/Surg/Trauma
+  & \texttt{2134-06-06 03:44:00}
+  & \texttt{2134-06-06 12:00:00} \\
+\hline
+\texttt{40000002}
+  & \texttt{transfer}
+  & Observation Unit
+  & \texttt{2134-06-06 12:00:00}
+  & \texttt{2134-06-07 08:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{40000003}
+  & \texttt{transfer}
+  & Med/Surg/Trauma
+  & \texttt{2134-06-07 08:00:00}
+  & \texttt{2134-06-07 18:00:00} \\
+\hline
+\texttt{40000004}
+  & \texttt{transfer}
+  & Med/Surg/Trauma
+  & \texttt{2134-06-08 02:00:00}
+  & \texttt{2134-06-08 10:00:00} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Riwayat akhir memperlihatkan bahwa unit perawatan hanya berubah pada sub-interval target pembaruan,
+sementara celah waktu \texttt{[2134-06-07 18:00, 2134-06-08 02:00)} terbentuk dari penghapusan
+sub-interval tanpa memengaruhi fragmen di sisi kiri maupun kanannya.
+
+\noindent\textbf{(f)} DML resep obat (\texttt{Test-Heparin}, pasien 10003400):
+
+\begin{table}[H]
+\caption{Hasil Insert, Sequenced Update Dosis, dan Sequenced Delete Resep}
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|l|l|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{operasi / segmen} & \thcell{rx\_id} & \thcell{dosis} & \thcell{vs} & \thcell{ve} \\
+\hline
+\texttt{insert: INSERTED}
+  & \texttt{16862}
+  & \texttt{5000 UNIT}
+  & \texttt{2134-06-06 08:00:00}
+  & \texttt{2134-06-07 08:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{update: PRESERVED\_PREFIX}
+  & \texttt{16863}
+  & \texttt{5000 UNIT}
+  & \texttt{2134-06-06 08:00:00}
+  & \texttt{2134-06-06 14:00:00} \\
+\hline
+\texttt{update: UPDATED\_SLICE}
+  & \texttt{16864}
+  & \texttt{7500 UNIT}
+  & \texttt{2134-06-06 14:00:00}
+  & \texttt{2134-06-06 20:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{update: PRESERVED\_SUFFIX}
+  & \texttt{16865}
+  & \texttt{5000 UNIT}
+  & \texttt{2134-06-06 20:00:00}
+  & \texttt{2134-06-07 08:00:00} \\
+\hline
+\texttt{delete: TRIMMED\_RIGHT}
+  & \texttt{16866}
+  & \texttt{7500 UNIT}
+  & \texttt{2134-06-06 14:00:00}
+  & \texttt{2134-06-06 16:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{delete: TRIMMED\_LEFT}
+  & \texttt{16867}
+  & \texttt{5000 UNIT}
+  & \texttt{2134-06-07 00:00:00}
+  & \texttt{2134-06-07 08:00:00} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Keadaan Akhir \texttt{Test-Heparin} sebelum \texttt{ROLLBACK} (3 Baris)}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|X|l|l|l|}
+\hline
+\rowcolor{tblhead}
+\thcell{rx\_id} & \thcell{drug} & \thcell{dosis} & \thcell{vs} & \thcell{ve} \\
+\hline
+\texttt{16863}
+  & \texttt{Test-Heparin}
+  & \texttt{5000 UNIT}
+  & \texttt{2134-06-06 08:00:00}
+  & \texttt{2134-06-06 14:00:00} \\
+\hline
+\rowcolor{tblalt}
+\texttt{16866}
+  & \texttt{Test-Heparin}
+  & \texttt{7500 UNIT}
+  & \texttt{2134-06-06 14:00:00}
+  & \texttt{2134-06-06 16:00:00} \\
+\hline
+\texttt{16867}
+  & \texttt{Test-Heparin}
+  & \texttt{5000 UNIT}
+  & \texttt{2134-06-07 00:00:00}
+  & \texttt{2134-06-07 08:00:00} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Dosis \texttt{7500 UNIT} hanya berlaku pada \texttt{[14:00, 16:00)} setelah irisan
+\texttt{[14:00, 20:00)} dipotong oleh penghapusan \texttt{[16:00, 00:00)}. Setelah pengujian,
+\texttt{ROLLBACK} mengembalikan seluruh perubahan sehingga dataset sumber tidak berubah.
+
+\newpage
+
+% =============================================================================
+% BAB 5
+% =============================================================================
+\section{Simpulan dan Lesson Learned}
+
+\subsection{Simpulan}
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+    \item Basis data temporal satu dimensi (\textbf{valid time}) berhasil dibangun pada PostgreSQL
+      17 dengan representasi fisik \textit{tuple-timestamped} 1NF. Skema \texttt{clinical\_vt}
+      memuat lima relasi dari MIMIC-IV Demo v2.2 (100 pasien, 275 admisi, 915 stay unit, 140 stay
+      ICU, 16.861 resep) dengan semantik interval setengah-terbuka \texttt{[vs, ve)}.
+    \item Integritas temporal ditegakkan pada level DBMS: \texttt{CHECK (vs < ve)} pada seluruh
+      relasi valid-time dan \texttt{EXCLUDE USING gist} yang mencegah tumpang-tindih admisi,
+      penempatan bangsal, dan masa ICU per pasien.
+    \item Seluruh operasi temporal telah diimplementasikan dan diverifikasi, meliputi valid-time
+      insert, sequenced update, sequenced delete, 13 predikat Allen beserta pengklasifikasinya,
+      temporal projection, selection, union, set difference, join, timeslice, serta coalesce.
+    \item Hasil pengujian konsisten: matriks Allen 13/13 benar dan saling lepas; coalesce berbasis
+      \texttt{range\_agg} dan berbasis window function menghasilkan hasil identik
+      (\texttt{diff\_rows = 0}); set difference membelah interval admisi di sekitar masa ICU; DML
+      sequenced memecah dan memangkas interval dengan benar.
+    \item Fitur native PostgreSQL (\texttt{TSRANGE}, \texttt{TSMULTIRANGE}, \texttt{range\_agg()},
+      indeks GiST, exclusion constraint) membuat operasi temporal yang rumit, seperti coalesce,
+      union, dan set difference, cukup ditulis dengan sedikit baris SQL.
+\end{itemize}
+
+\subsection{Lesson Learned}
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+    \item \textbf{Tetapkan semantik interval sejak awal.} Batas setengah-terbuka \texttt{[vs, ve)}
+      menghilangkan ambiguitas titik transisi: interval yang bertemu tidak overlap dan tidak
+      memiliki celah.
+    \item \textbf{Operator bawaan bukan predikat Allen.} Operator \texttt{<<} pada \texttt{TSRANGE}
+      menganggap interval yang bertemu sebagai \textit{before}, sehingga predikat Allen harus
+      dihitung eksplisit dari \texttt{lower()} dan \texttt{upper()}.
+    \item \textbf{Data nyata perlu dibersihkan sebelum diberi constraint temporal.} Penanda kejadian
+      sesaat tanpa \texttt{outtime} dan resep berinterval nol/negatif melanggar \texttt{vs < ve};
+      exclusion constraint juga berfungsi sebagai pemeriksa kualitas data.
+    \item \textbf{Sequenced update/delete memecah tuple sehingga identitas tuple tidak stabil.}
+      Fragmen baru memerlukan kunci baru (sekuens \texttt{seq\_careunit\_transfer\_id} mulai
+      \texttt{40000001} dan \texttt{BIGSERIAL} untuk resep), dan tuple lama harus dihapus terlebih
+      dahulu agar exclusion constraint tidak terlanggar.
+    \item \textbf{Value-equivalence menentukan hasil operasi himpunan.} Union dan difference hanya
+      memperlakukan tuple dengan nilai atribut sama sebagai sejenis; contohnya stay MICU tidak
+      berkurang oleh stay ICU berlabel CCU.
+    \item \textbf{Dua cara coalesce saling melengkapi.} \texttt{range\_agg} lebih ringkas dan
+      deklaratif, sedangkan algoritma window function lebih portabel ke DBMS tanpa tipe multirange
+      dan berguna sebagai pembanding.
+    \item \textbf{Tidak semua invariant dapat dipaksakan.} Obat konkuren tidak dapat dilindungi
+      exclusion constraint, dan interval stay tidak selalu berada dalam interval admisi (kunjungan
+      ED dapat dimulai sebelum \texttt{admittime}), sehingga containment constraint tidak dipasang.
+\end{itemize}
+
+\subsection{Saran}
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+    \item Menambahkan dimensi \textbf{transaction time} sehingga basis data menjadi bitemporal;
+      koreksi catatan medis membutuhkan jejak mengenai apa yang diyakini sistem pada waktu tertentu.
+    \item Mengevaluasi fitur constraint temporal pada PostgreSQL 18 (\texttt{WITHOUT OVERLAPS} dan
+      \texttt{PERIOD} pada foreign key) untuk menggantikan sebagian exclusion constraint dan
+      validasi manual.
+    \item Membungkus DML sequenced dalam trigger atau rule agar perubahan riwayat otomatis, tidak
+      hanya melalui pemanggilan fungsi.
+    \item Menguji pada dataset yang lebih besar (MIMIC-IV penuh) untuk mengukur kinerja indeks GiST,
+      coalesce, dan join temporal.
+\end{itemize}
+
+\newpage
+
+% =============================================================================
+% BAB 6
+% =============================================================================
+\section{Referensi}
+{\raggedright
+\begin{enumerate}[label={[\arabic*]}, leftmargin=2.4em, itemsep=5pt, align=left]
+    \item Program Studi Teknik Informatika ITB, ``Slide Kuliah IF4040 Pemodelan Data Lanjut,''
+      \textit{Edunex ITB}, 2026. [Online]. Available:
+      \url{https://edunex.itb.ac.id/courses/94581/preview/488305},
+      \url{https://edunex.itb.ac.id/courses/94581/preview/489728}, and
+      \url{https://edunex.itb.ac.id/courses/94581/preview/491018} [Accessed: Nov. 25, 2026].
+
+    \item A. Johnson, L. Bulgarelli, T. Pollard, S. Horng, L. A. Celi, and R. Mark, ``MIMIC-IV
+      Clinical Database Demo (version 2.2),'' \textit{PhysioNet}, 2023, doi:
+      \href{https://doi.org/10.13026/07hj-2a80}{10.13026/07hj-2a80}. [Online]. Available:
+      \url{https://physionet.org/content/mimic-iv-demo/2.2/} [Accessed: Nov. 25, 2026].
+
+    \item PhysioNet, ``MIMIC-IV Clinical Database Demo v2.2 (Arsip Dataset Rekam Medis Anonim),''
+      \textit{PhysioNet}, 2023. [Online]. Available:
+      \url{https://physionet.org/content/mimic-iv-demo/get-zip/2.2/} [Accessed: Nov. 25, 2026].
+
+    \item A. E. W. Johnson \textit{et al.}, ``MIMIC-IV, a freely accessible electronic health
+      record dataset,'' \textit{Sci. Data}, vol. 10, no. 1, Art. no. 1, 2023.
+
+    \item J. F. Allen, ``Maintaining knowledge about temporal intervals,'' \textit{Commun. ACM},
+      vol. 26, no. 11, pp. 832--843, Nov. 1983.
+
+    \item R. T. Snodgrass, \textit{Developing Time-Oriented Database Applications in SQL}. San
+      Francisco, CA, USA: Morgan Kaufmann, 1999.
+
+    \item PostgreSQL Global Development Group, ``Range Types,'' \textit{PostgreSQL 17
+      Documentation}. [Online]. Available:
+      \url{https://www.postgresql.org/docs/17/rangetypes.html} [Accessed: Nov. 25, 2026].
+
+    \item PostgreSQL Global Development Group, ``Range Functions and Operators,''
+      \textit{PostgreSQL 17 Documentation}. [Online]. Available:
+      \url{https://www.postgresql.org/docs/17/functions-range.html} [Accessed: Nov. 25, 2026].
+
+    \item PostgreSQL Global Development Group, ``\texttt{btree\_gist},'' \textit{PostgreSQL 17
+      Documentation}. [Online]. Available:
+      \url{https://www.postgresql.org/docs/17/btree-gist.html} [Accessed: Nov. 25, 2026].
+
+    \item PostgreSQL Global Development Group, ``Constraints (Exclusion Constraints),''
+      \textit{PostgreSQL 17 Documentation}. [Online]. Available:
+      \url{https://www.postgresql.org/docs/17/ddl-constraints.html} [Accessed: Nov. 25, 2026].
+\end{enumerate}
+}
+
+\newpage
+
+% =============================================================================
+% BAB 7 (LAMPIRAN)
+% =============================================================================
+\section{Lampiran}
+
+\subsection*{Lampiran A: Pembagian Tugas}
+\phantomsection
+\addcontentsline{toc}{subsection}{Lampiran A: Pembagian Tugas}
+\renewcommand{\thetable}{A.\arabic{table}}
+\setcounter{table}{0}
+
+\begin{table}[H]
+\caption{Pembagian Tugas Anggota Kelompok}
+\footnotesize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{|l|p{3.85cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{tblhead}
+\thcell{NIM} & \thcell{Nama} & \thcell{Bagian Tugas (Laporan dan Video)} \\
+\hline
+13523068
+  & Muh. Rusmin Nurwadin
+  & Bab 1: Deskripsi Fitur Penanganan Data Temporal pada DBMS PostgreSQL;\newline
+    Subbab 2.1: Deskripsi Studi Kasus dan Sumber Data;\newline
+    Subbab 2.2: Skema Basis Data Temporal dan Tipe Data Buatan \\
+\hline
+\rowcolor{tblalt}
+13523072
+  & Sabilul Huda
+  & Subbab 2.3: Daftar User Defined Functions (UDF);\newline
+    Subbab 2.4: Implementasi Lengkap Fungsi dan Skrip SQL/PL/pgSQL;\newline
+    Bab 3: Sampel Data \\
+\hline
+13622076
+  & Ziyan Agil Nur Ramadhan
+  & Subbab 4.1: Pengujian Allen's 13 Interval Relationships;\newline
+    Subbab 4.2: Pengujian Fungsi Khusus: Coalesce \\
+\hline
+\rowcolor{tblalt}
+18223038
+  & Rafli Dwi Nugraha
+  & Subbab 4.3: Pengujian Temporal Projection, Selection, Union, Set Difference, Join, dan
+    Timeslice;\newline
+    Subbab 4.4: Pengujian Valid-Time DML (Insert, Sequenced Update, Sequenced Delete);\newline
+    Bab 5: Simpulan dan Lesson Learned \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection*{Lampiran B: Tautan Google Drive untuk Basis Data yang Dibangun}
+\phantomsection
+\addcontentsline{toc}{subsection}{Lampiran B: Tautan Google Drive untuk Basis Data yang Dibangun}
+\renewcommand{\thetable}{B.\arabic{table}}
+\setcounter{table}{0}
+
+\noindent%
+\url{https://drive.google.com/drive/folders/1TGtvrEF9_QXas3td-F9W4jILIa6UPPzs?usp=drive_link}
+
+\noindent Seluruh program disimpan dalam \texttt{IF4040\_SemI2627\_ProjectIV\_03.zip}; instruksi
+menjalankan program terdapat pada berkas \texttt{README.md}. Ringkasan langkah:
+
+\begin{lstlisting}[aboveskip=3pt, belowskip=3pt]
+createdb -U postgres project4_temporal
+PG_USER=postgres DB_NAME=project4_temporal ./scripts/run_all.sh
+
+# atau manual, dari direktori utama proyek:
+psql -U postgres -d project4_temporal -v ON_ERROR_STOP=1 -f sql/01_ddl.sql
+psql -U postgres -d project4_temporal -v ON_ERROR_STOP=1 -f sql/02_load_data.sql
+psql -U postgres -d project4_temporal -v ON_ERROR_STOP=1 -f sql/03_allen_predicates.sql
+psql -U postgres -d project4_temporal -v ON_ERROR_STOP=1 -f sql/04_temporal_dml.sql
+psql -U postgres -d project4_temporal -v ON_ERROR_STOP=1 -f sql/05_temporal_algebra.sql
+psql -U postgres -d project4_temporal -v ON_ERROR_STOP=1 -f sql/06_test_queries.sql
+\end{lstlisting}
+
+\begin{table}[H]
+\caption{Struktur Berkas Implementasi}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.8cm}|X|}
+\hline
+\rowcolor{tblhead}
+\thcell{Berkas/folder} & \thcell{Isi} \\
+\hline
+\texttt{sql/01\_ddl.sql ... 06\_test\_queries.sql}
+  & DDL, pemuatan data, predikat Allen, DML valid-time, aljabar temporal dan coalesce, query
+    pengujian \\
+\hline
+\rowcolor{tblalt}
+\texttt{data/extracted/*.csv} & Data sampel bersih (5 berkas CSV) \\
+\hline
+\texttt{data/raw/} & Dataset mentah MIMIC-IV Demo v2.2 (\texttt{.csv.gz}) \\
+\hline
+\rowcolor{tblalt}
+\texttt{scripts/prepare\_data.py, scripts/run\_all.sh}
+  & ETL dari data mentah dan eksekusi otomatis seluruh skrip SQL \\
+\hline
+\texttt{output/test\_results.txt, output/test\_results.md}
+  & Hasil eksekusi aktual seluruh query uji \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection*{Lampiran C: Tautan Video Pembahasan dan Demo}
+\phantomsection
+\addcontentsline{toc}{subsection}{Lampiran C: Tautan Video Pembahasan dan Demo}
+\noindent%
+\url{https://drive.google.com/drive/folders/178r8DkFysJ9AyXGLO9qlsWD4EdjWXTeg?usp=drive_link}
+
+\end{document}

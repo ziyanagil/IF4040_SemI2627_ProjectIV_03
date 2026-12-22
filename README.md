@@ -58,7 +58,7 @@ IF4040_SemI2627_ProjectIV_03/
 
 ## 3. Prasyarat & Instalasi Software
 
-Proyek ini memanfaatkan tipe `TSMULTIRANGE` dan agregat `range_agg()` (tersedia sejak **PostgreSQL 14+**, diuji penuh pada **PostgreSQL 17**) serta ekstensi standar `btree_gist` (termasuk dalam paket `postgresql-contrib` / Homebrew PostgreSQL).
+Implementasi ini memanfaatkan tipe `TSMULTIRANGE` dan agregat `range_agg()` (tersedia sejak **PostgreSQL 14+**, diuji penuh pada **PostgreSQL 17**) serta ekstensi standar `btree_gist` (termasuk dalam paket `postgresql-contrib` / Homebrew PostgreSQL).
 
 ### macOS (Homebrew)
 ```bash
@@ -141,19 +141,11 @@ psql -U postgres -d project4_temporal -v ON_ERROR_STOP=1 -f sql/06_test_queries.
 ```
 
 ### Langkah 4: Periksa Hasil Pengujian
-Seluruh output query verifikasi (7 blok pengujian) tersimpan di [`output/test_results.txt`](output/test_results.txt) serta versi tabel Markdown di [`output/test_results.md`](output/test_results.md). Dapat terhubung juga secara interaktif menggunakan:
+Seluruh output query verifikasi (7 blok pengujian) tersimpan di [`output/test_results.txt`](output/test_results.txt) serta versi tabel Markdown di [`output/test_results.md`](output/test_results.md). Koneksi interaktif ke basis data juga dapat dilakukan menggunakan:
 ```bash
 psql -U postgres -d project4_temporal
 ```
 lalu menyetel skema aktif dengan `SET search_path TO clinical_vt, public;`.
-
-### Langkah 5 (Opsional): Kompilasi Ulang Laporan PDF
-```bash
-cd report
-pdflatex -interaction=nonstopmode IF4040_SemI2627_ProjectIV_01.tex
-pdflatex -interaction=nonstopmode IF4040_SemI2627_ProjectIV_01.tex
-```
-> **Catatan Pengumpulan:** Sebelum mengunggah ke Edunex, sesuaikan nomor kelompok, daftar anggota pada bagian pembagian tugas, dan tautan video presentasi di dalam file `.tex`, serta pastikan nama file PDF mengikuti format `IF4040_SemI2627_ProjectIV_<nokelompok>.pdf`.
 
 ---
 
@@ -190,7 +182,7 @@ Menggunakan evaluasi eksplisit terhadap batas `lower()` dan `upper()` interval s
 
 ### E. Ringkasan Hasil Pengujian (`sql/06_test_queries.sql` $\rightarrow$ `output/test_results.txt`)
 - **Matriks 13 Relasi Allen:** 13/13 kasus terklasifikasi akurat dengan `true_predicate_count = 1` per baris (*mutually exclusive & exhaustive*).
-- **Data Klinis Nyata:** Seluruh 13 relasi Allen terdeteksi alami pada pasangan resep dan perpindahan unit pasien `10003400` serta perbandingan `careunit_stays_vt` vs `icu_stays_vt`.
+- **Data Klinis Nyata:** Seluruh 13 relasi Allen terdeteksi secara alami pada pasangan resep dan perpindahan unit pasien `10003400` serta perbandingan `careunit_stays_vt` dengan `icu_stays_vt`.
 - **Verifikasi Coalesce:** Perbandingan `vt_coalesce_careunit_stays()` (`TSMULTIRANGE`) dan `vt_coalesce_careunit_stays_sql()` (*Window Function*) menghasilkan **`diff_rows = 0`** di seluruh tabel.
 - **Set Difference & DML:** Operasi selisih temporal `vt_diff_admission_minus_icu(10003400)` berhasil membelah interval admisi `20214994` dan `23559586` di sekitar masa ICU, serta pengujian DML dalam blok `BEGIN; ... ROLLBACK;` memverifikasi perilaku *coalesce*, *split*, dan *trim*.
 
@@ -203,7 +195,7 @@ Menggunakan evaluasi eksplisit terhadap batas `lower()` dan `upper()` interval s
 - **Tahun Akademik:** Semester I 2026/2027
 - **Kelompok:** 3
 - **Anggota:**
-  1. 13523068 - Muh Rusmin Nurwadin
+  1. 13523068 - Muh. Rusmin Nurwadin
   2. 13523072 - Sabilul Huda
   3. 13622076 - Ziyan Agil Nur Ramadhan
   4. 18223038 - Rafli Dwi Nugraha
